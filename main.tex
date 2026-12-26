@@ -1,0 +1,1224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=29mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},
+  pdftitle={Borsuk partitions of symmetric sets in four dimensions}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\diam}{diam}
+\title{Borsuk partitions of symmetric sets\\in four dimensions}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every bounded point-transitive set of positive diameter in $\R^4$
+splits into at most five parts of strictly smaller diameter. The same
+holds whenever the closure has infinitely many Euclidean symmetries,
+with no restriction on the number of orbits. The fractional decrease
+in diameter can be chosen uniformly in both classes. We also prove
+the five-part bound for a rotation of order at least three fixing a
+plane pointwise. For finite orbits we embed bipartite graphs on a
+torus and give a separate coloring for groups that interchange two
+planes. For infinite symmetry groups the main case is a circle
+acting with angular speeds in the ratio $1:2$.
+\end{abstract}
+
+\section{Results}
+
+Write $D=\diam X=\sup_{x,y\in X}|x-y|$ for a bounded set
+$X\subset\R^4$ of positive diameter. Its Borsuk number $b(X)$ is the
+least number of nonempty parts in a partition of $X$ with every
+part of diameter strictly less than $D$. The vertices of a regular
+$4$-simplex need five parts. Chalmers \cite[Theorem~1]{Chalmers}
+and Tolmachev \cite[Theorem~1]{Tolmachev} give a general upper
+bound of six. Whether five suffice for all $X$ remains unresolved
+here.
+
+A symmetry is an ambient Euclidean isometry carrying a set onto
+itself. We call $X$ \emph{point-transitive} if its symmetries act
+transitively on its points. This definition is unchanged if one uses
+surjective isometries of $X$. Indeed, the image of an affine basis
+determines an isometry of the affine hull by equality of Gram
+matrices. Distances to the basis determine each point of that hull,
+and the isometry extends to the ambient space.
+
+\begin{theorem}\label{thm:main}
+There is an absolute $\delta>0$ such that $X$ admits a partition
+into at most five parts of diameter at most $(1-\delta)D$ if any of
+the following conditions holds.
+\begin{enumerate}
+\item $X$ is point-transitive.
+\item The symmetry group of $\overline X$ is infinite.
+\item In some Euclidean coordinates on $\C\oplus\R^2$,
+$\overline X$ is invariant under $(z,y)\mapsto(e^{2\pi i/n}z,y)$
+for an integer $n\ge3$.
+\end{enumerate}
+\end{theorem}
+
+For instance, the first condition allows a dense orbit on a product of two
+circles under rotations through rational multiples of $2\pi$.
+The second allows bounded unions of curves $(r e^{it},s e^{2it})$
+with different pairs of positive radii, as well as arbitrary
+dense subsets of such unions. A single curve spans $\R^4$ affinely
+by linear independence of the first two pairs of sine and cosine
+functions together with the constant function. Adding the origin to
+that curve gives two distinct orbits since the origin is isolated.
+The third condition applies to a product of the vertex sets of two
+equilateral triangles.
+
+We give a quantitative obstruction to a counterexample.
+Let $z$ be the center of the smallest ball enclosing $\overline X$ and
+put $K=(\overline X-z)/D$. The center exists since the maximum
+distance is continuous and tends to infinity at infinity. It is unique since
+taking the midpoint of two distinct minimizers strictly decreases
+the squared radius. Thus $K$ lies in the closed unit ball and all
+its symmetries fix zero. Write $d_H$ for Hausdorff distance and
+$\|\cdot\|$ for the operator norm.
+
+\begin{theorem}\label{thm:gap}
+There are absolute $\epsilon,c,\delta>0$ and $N\in\mathbb N$ with
+the following property. If $X$ has no partition as in
+Theorem~\ref{thm:main} with this $\delta$, then
+\begin{equation}\label{eq:gap}
+ d_H(QK,K)\ge c\|Q-I\|
+ \quad\text{whenever }Q\in O(4),\quad 0<\|Q-I\|\le\epsilon .
+\end{equation}
+In particular $\overline X$ has at most $N$ symmetries. Moreover,
+some $x,y\in K$ satisfy
+\[
+ \max\{d_H(QK,K),\,|Qx-y|\}\ge c\qquad\text{for every }Q\in O(4).
+\]
+\end{theorem}
+
+The last assertion gives a sufficient condition for partitioning
+sets with approximate transitivity. The isometry approximating a
+transfer from $x$ to $y$ may depend on both points. Our compactness
+argument gives no numerical values for the constants.
+
+\paragraph{Related results.}
+Ko\l odziejczyk \cite[Theorems 2 and 3]{Kol} treats compact convex
+sets under an intersection condition on diameter segments, and
+bodies generated by rotation about a line. In four dimensions
+the latter construction sweeps out whole spheres in the three
+directions normal to the line. A rotation fixing a plane can have
+finite orbits and can leave diameter endpoints in that plane.
+For an overlap with the near-plane criterion of
+Pullagurla \cite[Theorem~1]{Pull}, consider just one of the curves
+above. Comparing points with parameter difference $t$ such that
+$\cos t=-1/4$ gives
+\[
+ D^2\ge \tfrac52 r^2+\tfrac{15}4 s^2,\qquad
+ \min(r,s)\le\tfrac25 D .
+\]
+Thus one coordinate plane is within $0.4D$ of every point, inside
+the stated threshold $0.40175D$ of that criterion. The choice of
+plane can depend on the orbit. Our proof works with diameter
+pairs between orbits as well. For the background on finite point
+groups see Rastanawi and Rote \cite[Theorem~1.1 and Tables 2, 10
+and 15]{RR}. We give the group reduction needed here in
+Appendix~\ref{sec:groups}. None of these references is required
+for the proofs, and we make no claim of priority.
+
+\paragraph{Plan of proof.}
+A \emph{diameter pair} is a pair at distance $D$. A finite cover
+of a compact set by compact pieces containing no diameter pair
+gives strict decrease by attainment of the maximum in each piece.
+One can always restrict a cover of $\overline X$ to $X$, remove
+overlaps in order and discard empty sets. For a finite set this
+reduces the problem to coloring the graph of diameter pairs. We
+first treat finite orbits. We then construct compact covers for
+rotations and show that symmetry close to the identity forces a
+continuous rotation in a limit. This will also handle every infinite
+point-transitive set.
+
+\section{Finite orbits and two circles}\label{sec:finite}
+
+\begin{theorem}\label{thm:finite}
+Every finite point-transitive set in $\R^4$ of positive diameter
+has a five-colorable diameter graph.
+\end{theorem}
+
+Translate the centroid to zero. By transitivity we may scale so
+that every point has norm one. The symmetries in the affine span
+form a finite orthogonal group $G$ since their actions on $X$
+are faithful. Put
+\[
+ -q=\min_{x,y\in X}\ip{x}{y}=1-D^2/2 .
+\]
+Then $q\ge1/4$. Indeed, zero is a convex combination of at most
+five points, by eliminating terms along affine dependences. For its
+weights $\lambda_i$ put $s=\sum_i\lambda_i^2\ge1/5$. Squaring the
+combination gives $0\ge s-q(1-s)$. If $q=1$ the diameter graph is
+a matching, so assume $q<1$. In particular $-I\notin G$.
+
+\paragraph{A bipartite graph.}
+Take two copies of $X$, represented by $X$ and $-X$. Each diameter
+edge $xy$ gives two edges $x,-y$ and $y,-x$. If this simple bipartite
+graph embeds on the sphere or torus, the diameter graph is
+five-colorable. Indeed a simple bipartite graph on either surface
+has at most twice as many edges as vertices. On the sphere this
+follows from Euler's formula applied component by component, since
+a face of a component containing a cycle has boundary length at
+least four, and trees satisfy the bound directly. On a torus lift
+the drawing periodically to the plane. Choose one lift per vertex
+and retain the $n^2$ copies under an $n$ by $n$ array of periods,
+along with all edges between them. Each original edge contributes
+$n^2-O(n)$ copies since the relative period shift is fixed. Divide
+the planar bound by $n^2$ and take the limit. The same bound
+therefore holds for the diameter graph and every induced subgraph
+by doubling the vertices and edges. Repeatedly delete a vertex of
+degree at most four and color in reverse order.
+
+If $X$ spans at most three dimensions, put it on the unit sphere
+in $\R^3$. Draw the edges between the two copies by shorter great
+circle arcs. Each joins points in opposite copies at their minimum
+angular distance $\arccos q\in(0,\pi)$. No endpoint can lie in
+another arc's interior. At an interior crossing, interchange the
+tails going to the negative copy. The two resulting paths must still
+be shortest, since their total length is unchanged. They must be
+smooth at the crossing, hence have the same directed tangent there.
+Equal lengths also force the same distance from the initial point
+to the crossing. This would make the two original arcs identical.
+Thus we have a spherical embedding. We now assume full dimension.
+
+\begin{lemma}\label{lem:torus}
+Let $X$ be a finite subset of the unit sphere in $\C^2$ with zero
+in its convex hull, lying on a product of two circles
+$|z|^2=a$, $|w|^2=b$, where $a\ge b>0$. Its diameter graph is
+five-colorable.
+\end{lemma}
+
+\begin{proof}
+Again $q\ge1/4$ and we may suppose $q<1$. If $q\le a-b$,
+then $a\ge5/8$ and on a diameter pair the first angular difference
+$u$ satisfies
+\[
+ \cos u\le(b-q)/a\le 1/5<\cos(2\pi/5).
+\]
+Five equal arcs of the first circle suffice.
+
+Suppose $a-b<q<1$. On the angle torus $\R^2/(2\pi\Z)^2$
+the negative copy is the translate by $(\pi,\pi)$. Put
+\[
+ B=\{(u,v)\in[-\pi,\pi]^2\mid a\cos u+b\cos v\ge q\}.
+\]
+We claim that $B$ is strictly convex. It misses the boundary of
+the square. Its vertical sections are intervals symmetric about zero,
+shrinking to points at the ends of its horizontal projection.
+Along their upper boundary over the interior, put $A=\cos u$ and
+$C=\cos v$. Implicit differentiation gives the sign of the second
+derivative of $v$ as the opposite of the sign of
+\[
+ H=bA(1-C^2)+aC(1-A^2)=bA+aC-qAC .
+\]
+If $A,C\ge0$, then $H>0$ since $0<q<1$. If $A<0$ then $C>0$
+and $bA+aC\ge aA+bC=q$, again giving $H>0$. If $C<0$, put
+$r=1-A$ and $t=1+C$. Then $ar<bt$, so $r<t\le1$ and
+\[
+ H=b(1-r)t(2-t)-a(1-t)r(2-r)
+ \ge bt\bigl((1-r)(2-t)-(1-t)(2-r)\bigr)=bt(t-r)>0 .
+\]
+This proves the claim by strict concavity.
+
+Use $B$ as the unit ball of a norm on the angle plane. It is
+centrally symmetric with zero in its interior. Each vector between
+lifts of opposite copies has norm at least one, since a vector in
+the interior would give original inner product below $-q$.
+For each bipartite edge there is a unique difference vector of norm
+one, since $B$ misses the sides of the square. Draw the corresponding
+straight segment modulo periods. It is simple, and the same exchange
+of tails as on the sphere excludes intersections except at common
+endpoints. Indeed, in a lift at the crossing, equality in the triangle
+inequality for a strictly convex norm forces positive collinearity.
+This embeds the bipartite graph on the torus.
+\end{proof}
+
+\paragraph{Large diameters.}
+Whenever $q>2/3$, take five unit regular simplex vectors
+$v_i$ with sum zero and off-diagonal inner product $-1/4$.
+The five cones positively spanned by any four cover $\R^4$,
+since one can subtract the smallest coefficient from all five
+in any linear representation. We show that the minimum inner
+product $c$ of unit vectors $x,y$ in a fixed cone is at least
+$-2/3$. The minimum is attained, with $-1<c<0$ by linear
+independence and the generator inner products.
+
+If a generator $v$ occurs positively in both vectors, varying
+each along $v$ and normalizing yields
+$\ip{y}{v}=c\ip{x}{v}$ and $\ip{x}{v}=c\ip{y}{v}$ at the minimum.
+Both vanish, so normalizing $x+\epsilon v,y-\epsilon v$ gives
+$(c-\epsilon^2)/(1+\epsilon^2)<c$ for small $\epsilon>0$.
+Thus the supports are disjoint. If they have sizes $i,j$, rescale
+each combination to have coefficient sum one. Their inner product
+is now $-1/4$, and their squared norms are at least $(5-i)/(4i)$
+and $(5-j)/(4j)$ by Cauchy's inequality. Hence
+\[
+ c\ge-\sqrt{\frac{ij}{(5-i)(5-j)}}\ge-2/3
+ \qquad(i,j\ge1,\ i+j\le4).
+\]
+Coloring by a containing cone works. From now on
+$1/4\le q\le2/3$.
+
+\section{Invariant subspaces and permutation orbits}
+
+We continue the proof of Theorem~\ref{thm:finite}. A real
+orthogonal action is irreducible if it has no proper nonzero
+invariant subspace. We use the group facts proved in
+Appendix~\ref{sec:groups}. Write $P_\sigma$ for permutation of
+coordinates on $V_m=\{x\in\R^m\mid\sum_i x_i=0\}$.
+
+\paragraph{Coloring by an extreme coordinate.}
+On the permutations of a nonconstant vector, choose the maximum
+or the minimum, whichever occurs fewer times (breaking a tie once).
+Color by the first index where that value occurs. If the inner
+product of two such vectors is minimal over permutations of the
+second, the chosen extreme cannot coincide in position. Otherwise,
+since its multiplicity is at most $m/2$, there is a position where
+neither vector takes that value. Swapping those two positions in
+the second vector strictly lowers the inner product.
+
+For $m=4$ this works even if the minimizing permutation is
+restricted to a prescribed parity. A repeated entry allows parity
+to be adjusted at no cost. With distinct entries, order the positions
+increasingly by the first vector. The second must be in decreasing
+order or differ from that order by one adjacent interchange.
+Otherwise two successive adjacent interchanges towards decreasing
+order would strictly improve the inner product with parity preserved.
+Neither permissible arrangement aligns the two maxima or the two
+minima.
+
+\paragraph{Reducible groups.}
+An invariant plane and its orthogonal complement put the orbit
+on a product of two circles, both of positive radius by full
+dimension. Apply Lemma~\ref{lem:torus}. Otherwise a reducible
+group preserves a line and acts irreducibly on its three-dimensional
+orthogonal complement. Write the elements as $(\chi,k)$, with
+$\chi\in\{\pm1\}$ and $k\in O(3)$. The line coordinate takes two
+opposite nonzero values by full dimension. If $(-1,I_3)\in G$,
+changing just the height of one endpoint increases every within-layer
+distance, so the diameter graph is bipartite.
+
+In the remaining case $G$ is the graph of a nontrivial sign
+character $\chi$ of its projection $L\le O(3)$. If $-I_3\in L$,
+then $\chi(-I_3)=1$ since $-I_4\notin G$. At each height the
+three-dimensional projections are antipodally paired and have
+constant norm. Within-layer diameter edges therefore form at most
+a matching. Use disjoint pairs of colors for the two layers.
+
+If $-I_3\notin L$, the map $k\mapsto\det(k)k$ identifies $L$
+with an irreducible finite rotation group. By Lemma~\ref{lem:3d}
+this is $A_4,S_4$ or $A_5$. The alternating groups are generated
+by $3$-cycles and admit no nontrivial sign character. On $S_4$
+the only such character is the permutation sign. If $L$ includes
+an orientation reversal, $\det(k)=\chi(k)$, so reversing the sign
+twist of the cube representation in Lemma~\ref{lem:3d} identifies
+$L$ with the standard permutations on $V_4$. In a diameter pair,
+fixing the first point and the height of the second forces minimum
+projected inner product within the corresponding parity class.
+The four-coordinate rule therefore suffices.
+
+If $L$ consists of rotations, use the cube axes. The group consists
+of all signed permutation matrices of determinant one, and $\chi$
+is the sign of the underlying permutation of three coordinates,
+a nontrivial character. Sort the three absolute coordinates of a
+point as $u\le v\le w$ and put $d=\min(v-u,w-v)$. Then
+$5d^2\le u^2+v^2+w^2\le1$. Interchange the two closest magnitudes
+and reverse the sign at every output position relative to the
+original point. Indeed, for original signs $s_i$ (arbitrary at
+zero) use the multipliers $-s_i s_{\pi(i)}$ after the interchange
+$\pi$. Their product is $-1$, so this is a cube rotation, and it
+also reverses height. The resulting inner product is $-1+d^2$,
+forcing $q\ge4/5$, a contradiction.
+
+\paragraph{Irreducible groups.}
+By Proposition~\ref{prop:group}, apart from groups interchanging
+two planes, only the standard $A_5$, standard $S_5$ and sign-twisted
+$S_5$ on $V_5$ remain. In either standard action we can reverse
+the sorted order, since reversal of five letters is even. This
+minimizes inner product even among all permutations by successive
+interchanges, so the five-coordinate coloring applies.
+For the twisted action take the smallest successive gap $d$ of
+the sorted coordinates $x_i$. Interchanging this closest pair and
+negating gives inner product $-1+d^2$, whereas
+\[
+ 5=\sum_{i<j}(x_i-x_j)^2
+ \ge d^2\sum_{i<j}(j-i)^2=50d^2 .
+\]
+This contradicts $q\le2/3$.
+
+\section{Orbits with a plane interchange}\label{sec:swap}
+
+It remains to consider a group $G$ that preserves an unordered pair
+of orthogonal planes and contains an element exchanging them. Identify the
+planes with the two factors of $\C^2$. At a fixed $x\in X$ let the
+squared moduli be $a\ge b$, where $a+b=1$. If $a=b$, apply
+Lemma~\ref{lem:torus}. If $b=0$, the two unit circles have no diameter
+edges between them, since $q>0$. Use the same five colors on both
+circles, dividing each into five equal arcs. Two points on one arc
+have positive inner product. Henceforth $a>b>0$.
+
+Measure angles in turns, so that $t\in\R^2/\Z^2$ records the two
+phases. Every group element acts by $t\mapsto Bt+c$, where $B$ is
+a signed permutation matrix and the underlying permutation acts on
+the radii. Write $H$ for the group of linear parts and $L$ for the
+translation vectors in the kernel. Thus $L$ is $H$-invariant and
+$|G|=|H|n$, where $n=|L|$. In fact $n$ is odd. Otherwise pairing
+opposites gives a nonzero element of order two. Either this element
+or its sum with an image under a signed interchange is
+$(1/2,1/2)$, contrary to $-I\notin G$.
+
+\paragraph{Two special cases.}
+If $n=1$, then $|X|$ divides $8$ by orbit--stabilizer. Only eight
+points need consideration. The diameter graph is regular by
+transitivity, and degree at most four allows a greedy five-coloring.
+Degree seven is impossible since seven equal-length vectors from one
+vertex of an equilateral set to the others would have Gram matrix
+proportional to $I+\mathbf1\mathbf1^{\mathsf T}$, of rank seven.
+For degree five or six the complement is a union of cycles or a
+perfect matching. Either contains three disjoint edges, since at
+most two cycles of odd length fit on eight vertices. Giving the
+endpoints of each selected edge a common color suffices.
+
+If $L$ contains the whole grid $(\tfrac13\Z^2)/\Z^2$, then on any
+diameter edge each angular difference must minimize its cosine among
+its three translates by thirds. Indeed, the two cosines have positive
+weights in the inner product and we can vary them independently.
+Each cosine is therefore at most $-1/2$. Four quadrants of the first
+circle give a coloring, with boundary points assigned arbitrarily.
+
+\paragraph{Interchanges with equal signs.}
+Suppose $H$ contains the coordinate interchange $S$ or $-S$.
+Then $SL=L$. Since doubling is invertible on $L$, every $w\in L$
+splits as $(w+Sw)/2+(w-Sw)/2$ in $L$. Thus $L$ is the direct sum of
+its diagonal and antidiagonal subgroups. Each is cyclic, and if
+either has order $m\ge5$, a translation by $(m-1)/(2m)$ in both
+coordinates, with the appropriate signs, gives
+$q\ge\cos(\pi/m)>2/3$. Both orders belong to $\{1,3\}$. Equal
+orders give the two special cases above.
+
+For unequal orders we may reverse the second plane's orientation to make
+$L$ diagonal of order three. Only four signed permutation matrices
+preserve it, so $X$ consists of at most four triples
+$\{y,\omega y,\omega^2y\}$, with $\omega=e^{2\pi i/3}$. In
+particular $q\ge1/2$. Between any two distinct triples the diameter
+edges form a matching. Indeed, the three inner products of a fixed
+point with another triple sum to zero. If two equal $-q$, the third
+is $2q\ge1$, forcing the point itself to belong to that triple.
+
+Give each triple three distinct colors from a palette of five.
+The first three triples can be colored greedily, since each point
+loses at most one color per earlier triple. Start the second triple
+with a color absent from the first. Each point of a fourth triple
+has at least two colors available. Distinct choices exist unless
+all three lists are the same pair. Indeed, if one list has size at
+least three, leave it for last. Otherwise choose a color in one
+list absent from another, and leave the latter for last. In the
+exceptional case each previous triple would have to forbid one
+color at each of the three points, using all three of its vertices
+by the matching property. Thus each would use exactly the same
+three forbidden colors, contrary to our choice.
+
+\paragraph{Interchanges with opposite signs.}
+Now every interchange in $H$ is a quarter-turn. Hence
+$H=\langle J\rangle$ for a quarter-turn $J$, since reversing just
+one coordinate would give an interchange with equal signs upon
+composition with $J$. The full inverse image $\Lambda$ of $L$ in
+$\R^2$ is a $J$-invariant lattice containing $\Z^2$. If $v$ is a
+shortest nonzero lattice vector, then $v,Jv$ form a basis. Rounding
+the coefficients of any lattice vector in this orthogonal basis
+leaves a lattice remainder of length at most $|v|/\sqrt2$, hence zero.
+Comparing areas and writing $(1,0)=Av+BJv$ gives
+\[
+ n=|v|^{-2}=A^2+B^2,\qquad A,B\in\Z.
+\]
+
+For $n\ge17$, rounding gives a lattice point within $1/\sqrt{2n}$
+of $(1/2,1/2)$. Its coordinate errors in radians satisfy
+$\alpha^2+\beta^2\le2\pi^2/n$. Translating $x$ by this point and
+by its quarter-turn interchanges the two cosine terms. Averaging
+the negatives of the resulting inner products with $x$ gives
+\[
+ q\ge\tfrac12(\cos\alpha+\cos\beta)
+ \ge 1-\frac{\pi^2}{2n}>\frac23.
+\]
+Thus the odd sum of two squares $n$ is $1,5,9$ or $13$. The first
+case is settled, and $n=9$ gives the grid of thirds since
+$\{|A|,|B|\}=\{0,3\}$.
+
+For $n=13$, the absolute coordinates of $v$ are $2/13,3/13$ in
+some order, by inverting $AI+BJ$. Use $2v$ or $2Jv$ to put the
+larger absolute coordinate first. Since $\pi^2<10$ and
+$\cos t\ge1-t^2/2$, we get
+\[
+ q\ge a\cos(\pi/13)+b\cos(5\pi/13)>
+ \frac{44+120a}{169}.
+\]
+The last bound exceeds $2/3$ for $a\ge3/5$ and exceeds $a$ for
+$a<3/5$. Thus $q>a$ in the remaining range. A nonnegative cosine
+in either coordinate would give inner product at least $-a$, since
+each product of radii is at most $a$. Again the first coordinate
+quadrants suffice.
+
+\paragraph{The translation group of order five.}
+Here $\{|A|,|B|\}=\{1,2\}$. After choosing orientations, $L$ is
+generated by $\lambda=(1,2)/5$, as follows from the coordinates
+of $v$ or $Jv$. Choose the quarter-turn with $J\lambda=2\lambda$
+modulo $\Z^2$ and let $g$ lift it to $G$. The affine action
+$t\mapsto Jt+c$ has a fixed point since $I-J$ is invertible over
+$\R$. Taking this point as angular origin gives $g^4=1$. Writing
+$\ell$ for translation by $\lambda$, we have
+$g\ell g^{-1}=\ell^2$. Label the orbit by
+\[
+ x_{j,i}=\ell^i g^j x,\qquad j\in\Z/4\Z,\quad i\in\F_5.
+\]
+Join two labels when their points form a diameter edge. A proper
+coloring descends to $X$ by choosing one label per point.
+Put $D_k=\{i\in\F_5\mid\ip{x}{x_{k,i}}=-q\}$ for
+$k=1,2$. Applying $g^{-j}\ell^{-i}$ shows that $x_{j,i}$ and
+$x_{j+k,i'}$ are adjacent exactly when $2^{-j}(i'-i)\in D_k$.
+
+We claim $|D_1|\le2$ and $|D_2|\le3$. Set $\zeta=e^{2\pi i/5}$.
+For fixed $k$ and suitable complex units $u,w$, the nonnegative
+numbers
+\[
+ f_i=q+\ip{x}{x_{k,i}}
+ =q+A_k\operatorname{Re}(u\zeta^i)+B_k\operatorname{Re}(w\zeta^{2i})
+\]
+vanish precisely on $D_k$. The radii give $A_1=B_1=\sqrt{ab}$
+and $(A_2,B_2)=(a,b)$. Summing roots of unity yields
+\[
+ \sum_i f_i=5q,\qquad
+ \left|\sum_i f_i\zeta^i\right|=\tfrac52 A_k,\qquad
+ \left|\sum_i f_i\zeta^{2i}\right|=\tfrac52 B_k.
+\]
+With just one positive term both moduli would equal $5q$, impossible
+for $k=2$ since $a>b$, and for $k=1$ since $\sqrt{ab}/2<1/4\le q$.
+For $k=1$ exactly two positive terms $f_s,f_t$ are also impossible.
+The difference of the squared moduli would be
+\[
+ 2f_sf_t\bigl(\cos(2\pi(s-t)/5)-\cos(4\pi(s-t)/5)\bigr)\ne0.
+\]
+This proves the claim.
+
+It suffices to select one label $x_{j,r_j}$ in each row so that the
+four labels are independent. Their five simultaneous translates by
+powers of $\ell$ then partition the labels into independent sets.
+If $z\notin D_1$ and $3z\notin D_2$ for some $z\in\F_5$, take
+$r_j=(2^j-1)z$. The differences $2^{-j}(r_{j+k}-r_j)$ are $z$
+for $k=1$ and $3z$ for $k=2$. Otherwise $D_1$ and $3^{-1}D_2$
+cover $\F_5$ and the size bounds force them to be complementary.
+Write $D_1=\{t,t+s\}$ with $s\ne0$, so
+$\F_5\setminus D_2=\{3t,3t+3s\}$. Take
+\[
+ r_j=(2^j-1)t+s u_j,\qquad (u_0,u_1,u_2,u_3)=(0,2,0,3).
+\]
+The values of $2^{-j}(u_{j+k}-u_j)$ in row order are $2,4,2,4$
+for $k=1$ and $0,3,0,3$ for $k=2$. Thus the corresponding
+differences for $r$ avoid $D_k$ in both cases, giving the desired
+independent set.
+
+This completes the proof of Theorem~\ref{thm:finite}.
+
+\section{Rotations fixing a plane}\label{sec:axis}
+
+\begin{proposition}\label{prop:axis}
+Let $X\subset\C\oplus\R^2$ be compact of diameter one and invariant under
+$(z,y)\mapsto(e^{2\pi i/n}z,y)$ for some integer $n\ge3$.
+Then $X$ can be covered by at most five compact subsets of diameter
+less than one.
+\end{proposition}
+
+We will use three angular sectors away from the fixed plane. The next
+lemma shows how to extend such a cover across the plane at a cost of
+two more sets.
+
+\begin{lemma}\label{lem:axis-extension}
+Let $X\subset\R^4$ be compact of diameter one and let $\Pi$ be a plane
+with $\max_{x\in X}\operatorname{dist}(x,\Pi)<\sqrt{2/3}$.
+Suppose every compact subset of $X\setminus\Pi$ has a cover by three
+compact subsets of diameter less than one. Then $X$ has such a cover
+by five sets, allowing empty sets throughout.
+\end{lemma}
+
+\begin{proof}
+We first cover $A=X\cap\Pi$ by three compact sets $C_i$ of diameter
+less than one so that, for each $x\in X$, some $C_i$ misses all diameter
+partners of $x$. We may assume $A\ne\varnothing$.
+
+Take the smallest enclosing disk of $A$, put its center at the origin
+in $\Pi$, and denote its radius by $R$. Such a disk exists since the
+maximum distance to $A$ is continuous in the center and tends to infinity
+at infinity. The origin lies in the convex hull of the points of $A$
+on the bounding circle. Indeed, this hull is compact since any convex
+combination reduces to at most three terms by eliminating coefficients
+along affine dependences. If the hull missed the origin, some direction
+would have uniformly positive inner product with the circle points and
+hence on a relative neighborhood of them in $A$. Moving the center slightly in this
+direction decreases all squared distances there uniformly, while the
+compact remainder already has a strict margin. Thus for some circle
+points $p_i$ and convex weights $\lambda_i$ with at most three terms,
+\[
+ \sum_i\lambda_i p_i=0,\qquad
+ R^2=\sum_{i<j}\lambda_i\lambda_j|p_i-p_j|^2
+ \le \tfrac12(1-\textstyle\sum_i\lambda_i^2)\le\tfrac13.
+\]
+
+If $R<1/2$, take $C_1=A$ and leave two sets empty. If $R=1/2$ and
+some circle point is missing from $A$, cut the disk along the diameter
+through that point. Neither closed half contains an antipodal pair in
+$A$, so two sets suffice and we leave the third empty. In all other
+cases we can choose three circle points of $A$ enclosing the origin
+strictly. For $R=1/2$ take an equilateral triangle, and for $R>1/2$
+use the convex combination above, since antipodal pairs are impossible.
+
+Write their arguments in cyclic order as $\gamma_i$ with successive
+gaps $g_i\in(0,\pi)$. Choose $0<\epsilon<\min_i\{g_i,\pi-g_i\}$.
+Intersect $A$ with the closed sectors
+$[\gamma_i-\epsilon,\gamma_{i+1}-\epsilon]$ to obtain $C_i$, including
+the origin whenever present. In each sector distances are bounded by
+$\max\{R,2R\sin(g_i/2)\}\le1$, by separate strict convexity of squared
+distance in the two radii. Equality would require both outer corners
+and $|p_i-p_{i+1}|=1$. But the first corner makes angle
+$g_i+\epsilon<\pi$ with $p_{i+1}$, giving a longer chord. Compactness
+now gives $\diam C_i<1$ for each nonempty set.
+
+Suppose $x\in X$ has a diameter partner in $A$, and let $y$ be the
+projection of $x$ onto $\Pi$. Each such partner $a$ satisfies
+$|a-y|^2=1-\operatorname{dist}(x,\Pi)^2>R^2$,
+so $y\ne0$. With $h=-y/|y|$, comparison with $|p_i-y|$ gives
+\[
+ h\cdot a\ge\max_i h\cdot p_i+\frac{R^2-|a|^2}{2|y|}
+ \ge\max_i h\cdot p_i>0.
+\]
+Since $|a|\le R$, its direction is at least as close in angle to $h$
+as the nearest $p_i$ direction. All these directions therefore lie in
+one closed gap $[\gamma_i,\gamma_{i+1}]$ containing $h$. This gap meets
+only the shifted sectors for $C_i$ and $C_{i+1}$, as required.
+
+Set $f_i(x)=\max_{a\in C_i}|x-a|$, taking zero for empty sets.
+By continuity and compactness we can choose $\delta>0$ so that
+$\min_i f_i\le1-2\delta$ throughout $X$ and the closed $\delta$-neighborhoods
+$B_i$ of $C_i$ in $X$ still have diameter less than one. Remove the
+corresponding open neighborhoods and cover the compact remainder by
+$Y_1,Y_2,Y_3$ as in the hypothesis. Keep $Y_1,Y_2$ and take
+\[
+ B_i\cup\{x\in Y_3\mid f_i(x)\le1-2\delta\},\qquad i=1,2,3.
+\]
+These compact sets complete the cover, with cross distances in each
+union at most $1-\delta$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:axis}]
+Put $\Pi=\{0\}\oplus\R^2$. Given a ray in $\C$, some rotation of any
+nonzero complex coordinate is within $\pi/n$ of the opposite ray.
+Comparing a point with its own orbit gives
+$|z|\le1/\sqrt3$. Comparing the endpoints of a diameter pair off $\Pi$
+shows that their smaller angular separation is at least $\pi-\pi/n$,
+since squared distance increases strictly with this angle. For $n\ge4$
+three closed sectors of width $2\pi/3$ thus give the required cover of
+every compact subset off $\Pi$, and Lemma~\ref{lem:axis-extension} applies.
+
+For $n=3$ we must avoid equality at the sector boundaries. Write
+$P=(r,y)$ for the image of $(re^{it},y)\in X$ under the map forgetting
+the angle, and let $\Omega\subset\R^3$ be the compact image. For $r>0$
+call $t$ modulo $2\pi/3$ the phase of the original point. For two points
+with images $P=(r,y)$, $Q=(s,w)$ and phase distance
+$\Delta\in[0,\pi/3]$, the largest angle between their orbits is
+$2\pi/3+\Delta$. Thus, writing $F(P,Q)=r^2+s^2+rs+|y-w|^2$, we have
+\begin{equation}\label{eq:axis-phase}
+ 1\ge F(P,Q)+2rs\bigl(\cos(\pi/3-\Delta)-1/2\bigr)
+ \ge F(P,Q)+(3/\pi)rs\Delta
+\end{equation}
+by concavity of cosine on $[0,\pi/3]$. The bound $F\le1$ also holds
+when $rs=0$. A diameter pair at angle $2\pi/3$ has $F=1$.
+
+Fix $\eta>0$. On the compact set $E$ of ordered pairs in $\Omega^2$
+with $r,s\ge\eta$ and $F(P,Q)=1$, both fibers have a single common
+phase $\phi(P,Q)$ by \eqref{eq:axis-phase}. We allow $P=Q$.
+For two such pairs, applying \eqref{eq:axis-phase} to the crossed pairs
+gives, with $\phi,\phi'$ denoting their respective phases,
+\begin{align*}
+ (6/\pi)\eta^2\operatorname{dist}(\phi,\phi')
+ &\le 2-F(P,Q')-F(P',Q)\\
+ &=(r-r')(s-s')-2(y-y')\cdot(w-w')\\
+ &\le 2|P-P'|\,|Q-Q'|.
+\end{align*}
+
+To obtain two real parameters for these pairs, put
+\[
+ N=(r+s/2,y-w),\qquad d=|N|=\sqrt{1-3s^2/4},\qquad
+ u=N/d,\qquad T=P+u.
+\]
+For $W\in\Omega$ we have
+$2N\cdot(W-P)+|W-P|^2=F(W,Q)-1\le0$.
+Consequently $(u-u')\cdot(P-P')\ge0$ and
+$|T-T'|^2\ge|P-P'|^2+|u-u'|^2$.
+If $s\ge s'$ then $d\le d'$ and $u'_1>0$, so
+\[
+ 0\le(s-s')/2=du_1-d'u'_1-r+r'\le |u-u'|+|r-r'|.
+\]
+Since $d$ is Lipschitz in $s$ on $[0,1/\sqrt3]$ and
+$w=y-d(u_2,u_3)$, both $P$ and $Q$ are Lipschitz functions of $T$.
+
+Cover $E$ by the six compact patches $u\cdot e\ge1/\sqrt3$ for signed
+coordinate vectors $e$. On each patch write $T-T'=v+te$ with $v\perp e$.
+The support inequalities above imply
+$u'\cdot(T-T')\le0\le u\cdot(T-T')$, whence $|t|\le\sqrt3|v|$.
+Thus in the planar coordinates given by orthogonal projection of $T$
+onto $e^\perp$, the phase is a function $f$ on a compact set satisfying
+$\operatorname{dist}(f(a),f(b))\le M|a-b|^2$ for some finite $M$.
+
+Such a function has image of arc length zero. Rescale its domain into
+the unit square, adjusting $M$, and divide the square into closed cells
+of side $h=1/k$.
+Subdivide each cell meeting the domain into $m^2$ equal squares.
+If every subsquare meets the domain, any two domain points in the cell
+can be joined through adjacent subsquares by at most $2m$ steps of
+length at most $\sqrt5 h/m$, choosing a domain point in each.
+The image diameter is at most $10Mh^2/m$. Since a set of diameter $b$
+on the phase circle lies in a ball of radius $b$, all such images together
+have length at most $20M/m$. Each remaining cell meeting the domain has
+a vacant subsquare. Their total cell area is at most $m^2$ times the
+area of the closed $\sqrt2 h$-neighborhood of the domain minus the
+domain itself, tending to zero for fixed $m$ as $k\to\infty$.
+Each cell image has length at most $4Mh^2$, twice its diameter bound,
+so these remaining images have vanishing total length. Letting
+$m\to\infty$ proves the claim.
+
+Choose a phase outside the union of the six images for all $\eta=1/j$,
+$j=1,2,\ldots$. Its three rays bound closed sectors of width $2\pi/3$.
+A diameter pair off $\Pi$ in one sector would lie on its two boundary
+rays, contradicting this choice. Intersecting the sectors with any
+compact subset off $\Pi$ now gives three compact sets of diameter less
+than one. Lemma~\ref{lem:axis-extension} finishes the proof.
+\end{proof}
+
+\section{Two rotations at speeds one and two}\label{sec:double}
+
+\begin{proposition}\label{prop:double}
+Suppose $X\subset\C^2$ is compact of diameter one and invariant
+under $(z,w)\mapsto(e^{it}z,e^{2it}w)$ for every $t\in\R$.
+Then $X$ has a cover by at most five compact subsets of diameter
+less than one.
+\end{proposition}
+
+The first angular separation on a diameter pair can be arbitrarily close
+to $90^\circ$, too small for three fixed sectors. We use two
+sectors whose widths depend on the ratio of the two radii.
+The other three sets use the second angle, with a shift depending
+on which side of the remaining region a point occupies.
+
+\paragraph{Radii and the fixed plane of the half-turn.}
+Write $x=(re^{iu},se^{iv})$. Comparing it with a point in its own
+orbit, with $h=\sin^2(t/2)$, gives
+\[
+ 4r^2 h+16s^2 h(1-h)\le1\qquad(0\le h\le1).
+\]
+Thus $r,s\le1/2$. When $0\le r\le2s$ and $s>0$, the maximum at
+$h=1/2+r^2/(8s^2)$ gives $r^2+4s^2\le 2s$.
+On a single orbit the maximizing angle thus tends to $90^\circ$
+as $r/s\downarrow0$. With $k=r/s$ for $s>0$, we have
+\begin{equation}\label{eq:radius}
+ s\le S(k)=
+ \begin{cases}
+  2/(k^2+4)&(0\le k\le2),\\
+  1/(2k)&(k\ge2).
+ \end{cases}
+\end{equation}
+
+Any diameter pair meeting the plane $r=0$ consists of antipodes
+in that plane. Indeed the other point satisfies
+$1\le r^2+(s+1/2)^2$, forcing $s\ge(\sqrt3-1)/2>1/4$. Thus $r<2s$
+and
+\[
+ 1\le r^2+(s+1/2)^2\le 1-3(s-1/2)^2,
+\]
+which requires $s=1/2$ and $r=0$. By compactness choose $\eta>0$
+such that every diameter pair with at least one first radius at most
+$\eta$ has both second radii positive and second angular separation
+greater than $150^\circ$. Otherwise a sequence of counterexamples
+would converge along a subsequence to such an antipodal pair.
+
+\paragraph{Angular constraints.}
+Use primes for the second point in a diameter pair and put
+$A=rr'$, $B=ss'$. Suppose $A>0$. Let $U=u'-u$, $V=v'-v$ with
+smaller angular separations $\alpha,\beta$ respectively, ignoring
+$V$ if $B=0$. Then $F(t)=A\cos(U+t)+B\cos(V+2t)$ is minimized
+at zero. If $B=0$ then $\alpha=180^\circ$. Otherwise differentiation
+in radians gives $A\sin U+2B\sin V=0$. Substituting this in
+$F(t)-F(0)$ gives
+\[
+ (1-\cos t)\bigl[-A\cos U-2B\cos V(1+\cos t)
+                          +2B\sin V\sin t\bigr].
+\]
+The bracket is everywhere nonnegative by continuity. Taking its
+minimum gives $-A\cos U\ge 2B(1+\cos V)$. Hence $\cos U<0$,
+since equality to zero would force $\cos V=-1$ and contradict
+stationarity. Set $a=-\cos U$, $b=\cos V$, $l=r'/s'$ and
+$\lambda=A/(2B)=kl/2$. We have
+\begin{equation}\label{eq:angular}
+ \lambda a\ge1+b,\qquad \lambda^2(1-a^2)=1-b^2 .
+\end{equation}
+Two implications will be useful.
+\begin{itemize}
+\item If $a\le1/2$ then $\lambda\le2/\sqrt3$, whence
+$b\le\lambda a-1<0$. Thus
+$\lambda^2(1-a^2)\le1-(1-\lambda a)^2$, giving $kl\le4a$.
+\item If $\beta\le60^\circ$ then $b\ge1/2$ and
+$\lambda^2\ge(1+b)^2+1-b^2=2(1+b)\ge3$. Therefore
+$kl\ge\sqrt{12}$ and $\sin^2 U\le(1-b)/2\le1/4$,
+so $\alpha\ge150^\circ$.
+\end{itemize}
+
+\paragraph{Wider sectors.}
+We claim that at either endpoint, writing $k=+\infty$ for $s=0$
+when $r>0$,
+\begin{equation}\label{eq:wider}
+ k\ge3/2\ \Longrightarrow\ \alpha>105^\circ,\qquad
+ k\ge23/10\ \Longrightarrow\ \alpha>120^\circ .
+\end{equation}
+A failure requires $B>0$. In the first or second case respectively
+we have $a\le c$, $k\ge k_0$ and $0<l\le4c/k_0<L$, where
+\[
+ (c,k_0,L)=(13/50,3/2,7/10)\quad\text{or}\quad(1/2,23/10,7/8).
+\]
+Here $\sin 15^\circ=(\sqrt6-\sqrt2)/4<13/50$.
+Put $R(t)=tS(t)$. By \eqref{eq:radius},
+\[
+ 1\le r^2+{r'}^2+2c rr'+(s+s')^2
+ \le G(k,l):=R(k)^2+R(l)^2+2cR(k)R(l)+(S(k)+S(l))^2 .
+\]
+
+We verify that $G(k,l)\le G(k_0,L)<1$. For $k\ge2$, $R(k)=1/2$
+and $S(k)$ decreases. For an argument $t\le2$ of $G$, with the
+other argument $p$ fixed, its derivative multiplied by
+$(4+t^2)^3/4$ is
+\[
+ 2t(2-t^2)+cR(p)(16-t^4)-2S(p)t(4+t^2).
+\]
+For $t=k\in[3/2,2]$ in the first case, $p=l<7/10$, so
+$R(p)\le7/20$ and $S(p)>2/5$. The first term is negative, the
+second at most $16(13/50)(7/20)$ and the last at most
+$-2(2/5)(3/2)6$. We may therefore reduce $k$ to $k_0$.
+For $t=l\le L<1$ and $p=k_0$ in either case, we have
+$cR(p)\ge3/25$ and $S(p)\le8/25$. The expression is at least
+$2t+15(3/25)-10(8/25)t>0$. Direct substitution now gives
+\[
+ 1-G(k_0,L)=\frac{1091457}{126000625}
+ \quad\text{or}\quad\frac{5058447}{196840900},
+\]
+respectively, proving \eqref{eq:wider}.
+
+\paragraph{Five compact sets.}
+For $r\ge\eta$ allow the following widths, with both choices
+permitted at a common endpoint.
+\[
+\begin{array}{c|ccc}
+ k &[0,3/2]&[3/2,23/10]&[23/10,\infty]\\ \hline
+ W &90^\circ+\epsilon&105^\circ+\epsilon&120^\circ+\epsilon
+\end{array}
+\]
+Choose $0<\epsilon<10^\circ$ so that on each diameter pair with
+$r,r'\ge\eta$ the angle $\alpha$ exceeds every allowed width at
+either endpoint. This follows by compactness in each closed range
+from $\alpha>90^\circ$ and \eqref{eq:wider}.
+
+For the first two sets take $r\ge\eta$ and
+$u\in[0,W]$ or $u\in[360^\circ-W,360^\circ]$, respectively,
+for an allowed width. A pair in either set has first separation
+at most the larger of the two witnessing widths.
+
+For the other three sets cover the circle by three equal closed
+arcs and assign a point to each arc containing an allowed angle
+$\psi$ from the following list.
+\[
+\begin{array}{c|l}
+ \psi&\text{condition}\\ \hline
+ v & r\le\eta\\
+ v+30^\circ &r\ge\eta,\quad W\le u\le180^\circ\\
+ v-30^\circ &r\ge\eta,\quad 180^\circ\le u\le360^\circ-W
+\end{array}
+\]
+At a vanishing coordinate allow all arguments. These rules cover
+$X$ by compact sets, since all angle and radius restrictions are
+closed in polar parameters on compact intervals, with finitely
+many choices.
+
+Suppose a diameter pair occurs in one of the last three sets.
+If one angle was assigned by the first row, then $\beta>150^\circ$
+and the other angle shifts by at most $30^\circ$, which is impossible
+in one closed arc. If both use the same remaining row, then
+$\alpha<90^\circ$. Thus we can order them so that they use the
+second and third rows, respectively. Then
+\[
+ 90^\circ<\alpha=U\le360^\circ-W-W'<180^\circ,
+\]
+so $B>0$. If $\beta\le60^\circ$, then $kl\ge\sqrt{12}$ and
+$\alpha\ge150^\circ$. But $W+W'>210^\circ$, since either both
+widths are at least $105^\circ+\epsilon$ or the narrowest width
+at one end forces the widest at the other by
+$(3/2)(23/10)<\sqrt{12}$. This is impossible. Thus
+$\beta>60^\circ$. Stationarity gives $\sin V<0$, so modulo
+$360^\circ$ we have $180^\circ<V<300^\circ$. The difference of
+the assigned angles is $V-60^\circ\in(120^\circ,240^\circ)$,
+again impossible. This proves Proposition~\ref{prop:double}.
+
+\section{Limits of symmetries}
+
+\begin{lemma}\label{lem:one}
+Let $Y\subset\R^4$ be compact of diameter one. If
+$\exp(tA)Y=Y$ for all real $t$ and a nonzero skew-symmetric
+matrix $A$, then $b(Y)\le5$.
+\end{lemma}
+
+\begin{proof}
+Take a unit eigenvector $u$ of $-A^2$ with positive eigenvalue
+$\omega^2$. Then $v=Au/\omega$ is a unit vector perpendicular to
+$u$, $Av=-\omega u$, and the orthogonal complement of the pair
+is invariant. After orienting the two planes, reordering and
+rescaling time, the action takes the form
+\[
+ (z,w)\longmapsto(e^{it}z,e^{i\lambda t}w),\qquad
+ 0\le\lambda\le1 .
+\]
+For $\lambda=0$ use Proposition~\ref{prop:axis}. For irrational
+$\lambda$, times $2\pi m$ with $m\in\Z$ generate a dense subgroup
+of rotations of the second plane alone. Indeed, differences give
+arbitrarily small nonzero angles, whose multiples approximate any
+angle. Since $Y$ is closed, all such rotations preserve it, so the
+same proposition applies.
+
+For $\lambda=p/q>0$ in lowest terms, time $2\pi$ generates a
+rotation of order $q$ of the second plane alone. For $q\ge3$
+use Proposition~\ref{prop:axis} again. For $q=2$, exchange the
+planes and rescale time to apply Proposition~\ref{prop:double}.
+For $q=1$ the set is centrally symmetric about zero, so all norms
+are at most $1/2$ and a diameter pair must be antipodal. Take
+regular simplex vectors $v_1,\ldots,v_5$ as in
+Section~\ref{sec:finite} and use the five closed regions where
+a specified $\ip{x}{v_i}$ is maximal. If $x,-x$ both belong to
+one region then all five inner products are equal, forcing $x=0$
+since the vertex differences span $\R^4$. The compact pieces
+therefore have smaller diameter.
+\end{proof}
+
+The following observation converts almost symmetries to exact ones.
+Suppose $K_j$ are compact subsets of the closed unit ball converging
+in Hausdorff distance to $Y$, and $Q_j\in O(4)$ satisfy
+\[
+ h_j=\|Q_j-I\|>0,\quad h_j\to0,\qquad
+ d_H(Q_jK_j,K_j)=o(h_j).
+\]
+Pass to a subsequence so that $A_j=(Q_j-I)/h_j\to A$.
+Then $\|A\|=1$ and $A^t=-A$, by
+$A_j^t+A_j=-h_j A_j^t A_j$. For $t\ge0$ take
+$m_j=\lfloor t/h_j\rfloor$. The binomial expansion gives
+\[
+ Q_j^{m_j}=(I+h_j A_j)^{m_j}\longrightarrow\exp(tA),
+\]
+since each term of degree $k$ converges to $t^k A^k/k!$ and
+is bounded in norm by $t^k/k!$. On the other hand,
+\[
+ d_H(Q_j^{m_j}K_j,K_j)\le m_j d_H(Q_jK_j,K_j)\longrightarrow0.
+\]
+Thus $\exp(tA)Y=Y$, also for negative $t$ by taking inverses.
+
+In particular, any compact set of diameter one in the unit ball
+with infinitely many orthogonal symmetries satisfies
+Lemma~\ref{lem:one}. Take the constant sequence of sets and find
+nonidentity symmetries approaching the identity by taking quotients
+of distinct elements close together in $O(4)$. It follows that
+every compact point-transitive set of diameter one in the unit
+ball under orthogonal symmetries admits a strict five-part
+partition. For a finite set use Theorem~\ref{thm:finite}, while
+an infinite orbit requires infinitely many symmetries.
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:gap}]
+Consider a sequence of normalized closures $K_j$ from sets $X_j$
+for which a partition into at most five parts of relative diameter
+at most $1-1/j$ fails. The same failure holds on $K_j$ by
+restriction. Passing to a subsequence, $K_j$ converges in Hausdorff
+distance to a compact set $Y$ of diameter one. Indeed the functions
+$\operatorname{dist}(\,\cdot\,,K_j)$ on the closed unit ball
+have a uniformly convergent subsequence by equicontinuity and
+boundedness. The limit has a nonempty zero set by taking a cluster
+point of points of $K_j$. Uniform convergence bounds the distances
+from this zero set to $K_j$, and any sequence in $K_j$ bounded
+away from the zero set would have a cluster point in it.
+Diameters differ by at most twice Hausdorff distance.
+
+Necessarily $b(Y)>5$. Otherwise, for each point of $K_j$ choose
+a nearest point of $Y$ and pull back the partition. If the largest
+part of $Y$ has diameter $d<1$, each new diameter is at most
+$d+2d_H(K_j,Y)<1-1/j$ for all sufficiently large $j$.
+
+First, if no positive $\epsilon,c,\delta$ ensure \eqref{eq:gap}
+under the failure hypothesis, set all three to $1/j$. This gives
+a sequence as above with $0<h_j\le1/j$ and
+$d_H(Q_jK_j,K_j)<h_j/j$. The observation gives a continuous
+rotation of $Y$, contradicting Lemma~\ref{lem:one}. For constants
+that work, any two distinct symmetries $U,V$ of $K$ have
+$\|U-V\|=\|U^{-1}V-I\|>\epsilon$ by \eqref{eq:gap}. A finite
+cover of $O(4)$ by balls of radius $\epsilon/2$ now bounds their
+number by an absolute $N$.
+
+Second, if the last assertion of Theorem~\ref{thm:gap} fails
+for all choices of $c,\delta$, take both equal to $1/j$. Given
+$x,y\in Y$, choose $x_j,y_j\in K_j$ tending to them. There are
+$Q_j\in O(4)$ with $|Q_j x_j-y_j|<1/j$ and
+$d_H(Q_jK_j,K_j)<1/j$. A subsequential limit $Q$ preserves $Y$
+and sends $x$ to $y$. This proves transitivity on $Y$, again a
+contradiction. Taking the smaller constants gives both conclusions
+simultaneously.
+
+For point-transitive $X$ the symmetries extend to $\overline X$
+and act after normalization by orthogonal maps. They take any
+point of $K$ to any other in the limit, by compactness of $O(4)$
+and approximation by points of the original set. Thus the first
+two cases of Theorem~\ref{thm:main} follow from
+Theorem~\ref{thm:gap}.
+
+Finally suppose the third case admits a sequence $K_j$ as above.
+Each rotation fixes the enclosing center, so in centered coordinates
+it is an orthogonal conjugate of the specified rotation. The orders
+$n_j$ are bounded by $N$ for all sufficiently large $j$ by the
+first part of the proof. Pass to a constant order and converging
+conjugating matrices in $O(4)$. Then $Y$ retains this rotation,
+contradicting Proposition~\ref{prop:axis}. A common smaller
+$\delta$ works in all cases.
+\end{proof}
+
+\appendix
+
+\section{Finite orthogonal groups in dimension four}\label{sec:groups}
+
+\begin{proposition}\label{prop:group}
+Let $G\le O(4)$ be finite and irreducible over $\R$, with $-I\notin G$.
+Then $G$ preserves an unordered pair of mutually orthogonal two-dimensional
+subspaces, or is orthogonally conjugate to one of the groups
+\[
+ \{P_\sigma\mid\sigma\in A_5\},\qquad
+ \{P_\sigma\mid\sigma\in S_5\},\qquad
+ \{\operatorname{sgn}(\sigma)P_\sigma\mid\sigma\in S_5\}.
+\]
+These groups act on $V_5$, where $V_m=\{x\in\R^m\mid\sum_i x_i=0\}$ and $P_\sigma$ denotes the
+restriction to $V_m$ of the permutation matrix taking $e_i$ to $e_{\sigma(i)}$.
+\end{proposition}
+
+\begin{lemma}\label{lem:3d}
+A finite reducible subgroup of $SO(3)$ has a cyclic subgroup of index at most
+two. An irreducible finite subgroup is isomorphic to $A_4$, $S_4$ or $A_5$.
+The first two act, up to orthogonal equivalence, by $P_\sigma$ and
+$\operatorname{sgn}(\sigma)P_\sigma$ on $V_4$, respectively.
+The second is the rotation group of a cube. The third acts transitively on
+its six axes of rotations of order five.
+\end{lemma}
+
+\begin{proof}
+A reducible group preserves a line. Its pointwise stabilizer has index
+at most two and is cyclic, being a finite group of rotations about that line.
+
+Let $K$ be irreducible of order $n$. Each nonidentity element fixes two
+points on the unit sphere. Group all such points into $K$-orbits with
+stabilizer orders $m_i\ge2$. The stabilizers are cyclic. Counting pairs
+of a point and a nonidentity element fixing it gives
+$\sum_i(n/m_i)(m_i-1)=2(n-1)$.
+There are two or three orbits, since each $1-1/m_i$ lies in $[1/2,1)$.
+Two would force both $m_i=n$, giving a fixed point. With three,
+in nondecreasing order,
+$\sum_i 1/m_i=1+2/n$ forces $m_1=2$ and $m_2\le3$.
+If $m_2=2$ then $n=2m_3$, and the last orbit has size two, contradicting
+irreducibility. Thus
+\[
+ (m_1,m_2,m_3,n)=(2,3,3,12),\quad(2,3,4,24),\quad(2,3,5,60).
+\]
+Each element order divides some $m_i$. Antipodal points have the same stabilizer.
+
+For $n=12$ an orbit of size four spans $\R^3$, giving a faithful action
+and hence $K\simeq A_4$. Indeed the unique index-two subgroup of $S_m$
+is $A_m$, since transpositions are conjugate and generate $S_m$.
+
+For $n=24$ the eight points with stabilizer of order three give four
+axes spanning $\R^3$. A nonidentity rotation preserving each line would
+be a half-turn. Its axis would be among the four, since otherwise all
+four would lie in its perpendicular plane. This contradicts the stabilizer
+order three. Hence $K$ acts faithfully on the four axes and is $S_4$.
+The three double transpositions give distinct commuting half-turns.
+Their axes are pairwise perpendicular, since each half-turn preserves
+the other axes. Conjugation permutes these three half-turns, so $K$
+permutes an orthogonal triple of axes and exhausts
+the $24$ signed permutation matrices of determinant one in this basis.
+
+For $n=60$ the axes of orders $2,3,5$ form single orbits of sizes $15,10,6$,
+respectively. The involutions are conjugate, each with centralizer of order
+four. As there is no element of order four, this centralizer is a Klein
+four-group and is the unique such subgroup containing the involution.
+This gives five conjugate Klein four-groups. The kernel of the action on
+them has order at most $12$. An element of order three or five has
+centralizer of order three or five, respectively, since reversing its
+axis inverts the rotation. Hence every nonidentity conjugacy class has
+at least $12$ elements. The kernel also contains the identity, so is trivial.
+This embeds $K$ in $S_5$ with index two, giving $K\simeq A_5$.
+
+We recall a trace criterion. Two orthogonal representations $\rho,\eta$
+of a finite group $L$ with equal traces are orthogonally equivalent if
+$\rho$ is irreducible. Averaging $M\mapsto\eta(g)M\rho(g)^t$ over $g\in L$
+projects onto the intertwining maps. In the matrix unit basis the trace
+of this projection is $|L|^{-1}\sum_g(\operatorname{tr}\rho(g))^2>0$.
+A nonzero intertwiner $M$ is invertible by irreducibility and equality
+of dimensions. The eigenspaces of $M^tM$ are invariant, so rescaling
+$M$ makes it orthogonal. Now rotations of orders $1,2,3,4$ have traces
+$3,-1,0,1$, respectively. Since $\operatorname{tr}P_\sigma$ counts fixed
+letters minus one, the stated actions of $A_4$ and $S_4$ have precisely
+these traces on the orders that occur.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:group}]
+Identify $\R^4$ with the quaternions $\mathbb H$. For unit quaternions
+$a,b$ write
+\[
+ T(a,b)x=axb^{-1},\qquad R_a=T(a,a)|_{\operatorname{Im}\mathbb H},
+ \qquad \tau x=\bar x .
+\]
+The maps $T(a,b)$ lie in $SO(4)$ by multiplicativity of the norm and
+connectedness of the unit sphere. For unit imaginary $u$,
+$a=\cos\theta+u\sin\theta$ gives a rotation $R_a$ through $2\theta$
+about $u$, as follows by expanding with $uv=-u\cdot v+u\times v$
+for imaginary $u,v$. Hence $a\mapsto R_a$ covers $SO(3)$ with kernel
+$\{\pm1\}$. Any $Q\in SO(4)$ followed by left multiplication by
+$Q(1)^{-1}$ fixes $1$, so the composite is $T(b,b)$ for some $b$.
+Thus the homomorphism $T$ is onto. If $T(a,b)=I$, evaluation at $1$
+gives $a=b$, so $R_a=I$ and $a=b=\pm1$.
+Consequently we have a surjective homomorphism
+\[
+ p\colon SO(4)\longrightarrow SO(3)\times SO(3),\qquad
+ T(a,b)\longmapsto(R_a,R_b),\qquad \ker p=\{\pm I\}.
+\]
+Conjugation by $\tau$ interchanges the factors and $\det\tau=-1$.
+Also $\operatorname{tr}T(a,b)=4\operatorname{Re}(a)\operatorname{Re}(b)$,
+since the diagonal entries are $\operatorname{Re}(\bar e a e\bar b)$ for
+$e=1,i,j,k$ and $\sum_e\bar e a e=4\operatorname{Re}(a)$.
+
+Put $H=G\cap SO(4)$ and let $A,B$ be the projections of $p(H)$.
+The map $p$ is injective on $H$. Suppose first that $A,B$ preserve lines
+spanned by unit vectors $u,v$, respectively. Then $J=T(u,v)$ is an
+orthogonal involution of trace zero. Each $h=T(c,d)\in H$ satisfies
+$hJh^{-1}=T(R_cu,R_dv)=\pm J$.
+If $t=T(a,b)\tau\in G\setminus H$, normality of $H$ gives
+$B=R_b A R_b^{-1}$, so we may choose $v=R_bu$. Since $t^2=T(ab,ba)\in H$,
+we get $R_av=\pm u$, whence $tJt^{-1}=T(R_av,R_bu)=\pm J$.
+Thus $G$ preserves the unordered pair of orthogonal eigenplanes of $J$.
+
+Otherwise suppose, by symmetry, that $A$ is irreducible.
+The subgroup $N_A=\{r\mid(r,1)\in p(H)\}$ is normal in $A$.
+An involution in $N_A$ would lift to $T(a,b)\in H$ with
+$a^2=-1$ and $b^2=1$, giving $-I\in H$. Thus $N_A$ has odd order
+by pairing inverses, so is cyclic by Lemma~\ref{lem:3d}.
+An irreducible rotation group has no nontrivial cyclic normal subgroup,
+whose fixed axis it would preserve. Hence $N_A=1$, so $p(H)$ projects
+isomorphically onto $B$ and $A$ is a quotient of $B$. Reducibility of
+$B$ would give $A$ a cyclic subgroup of index at most two, necessarily
+normal and nontrivial since $|A|\ge12$. Thus $B$ is irreducible too.
+Applying the same argument to $N_B=\{r\mid(1,r)\in p(H)\}$ shows that $p(H)$ is the graph
+of an isomorphism $f\colon A\to B$.
+
+If $f$ preserves traces, the trace criterion gives $f(r)=R_s r R_s^{-1}$
+for a unit quaternion $s$, after negating the intertwiner if necessary.
+Conjugating $G$ by $T(1,s^{-1})$ then puts every element of $H$ in the form
+$\pm T(a,a)$. The real axis is its unique invariant line, since any other
+would project to an $A$-invariant line in $\operatorname{Im}\mathbb H$.
+Normality would make this line $G$-invariant, a contradiction.
+Thus $f$ changes some trace, which is possible only for $A,B\simeq A_5$
+and an element of order five. In each cyclic subgroup of order five,
+inversion preserves the unsigned rotation angle and squaring exchanges
+$2\pi/5$ and $4\pi/5$. Since all such subgroups are conjugate by
+Lemma~\ref{lem:3d}, $f$ exchanges the angles of every element of order five.
+
+For $h=T(a,b)\in H$ the trace formula and
+$1+\operatorname{tr}R_a=4(\operatorname{Re}a)^2$ give
+\[
+ (\operatorname{tr}h)^2=(1+\operatorname{tr}R_a)(1+\operatorname{tr}R_b).
+\]
+Both projections have the order of $h$. Involutions therefore have trace
+zero. At order three the trace is $\pm1$, hence $1$ since the nonreal
+eigenvalues come in pairs of sum $-1$ and the dimension is four.
+At order five $h$ has no nonzero fixed vector $x$, since $ax=xb$ would
+make $a,b$ conjugate and their angles equal. The displayed product is unchanged by squaring
+$h$, as the two angles are interchanged. Also $\sum_{j=0}^4 h^j=0$,
+so $4+2\operatorname{tr}h+2\operatorname{tr}(h^2)=0$. The two traces
+have equal squares and thus both equal $-1$.
+
+These are exactly the traces on $V_5$ for double transpositions,
+$3$-cycles and $5$-cycles in $A_5$. This action is irreducible.
+Indeed $A_5$ acts doubly transitively, since parity can be adjusted
+on the unused letters. The orthogonal projection in $\R^5$ onto any
+invariant subspace of $V_5$ thus has constant diagonal and constant
+off-diagonal entries, so is scalar on $V_5$. The trace criterion
+identifies $H$ orthogonally with the standard $A_5$.
+
+Its five Klein four-groups consist of the identity and the three
+double transpositions fixing a specified letter $i$. These exhaust
+the list by the count in Lemma~\ref{lem:3d}. Their fixed spaces are
+the lines through $w_i=e_i-\tfrac15\sum_j e_j$, since each subgroup
+is transitive on the other four letters. Every orthogonal map normalizing $H$
+permutes these lines. It sends $w_i$ to $\epsilon_i w_{\sigma(i)}$
+with all signs equal, as $w_i\cdot w_j=-1/5$ for $i\ne j$.
+The $w_i$ span $V_5$, so every such element is $\pm P_\sigma$.
+If $t\in G\setminus H$ then $t=\pm P_\sigma$ for an odd $\sigma$, since
+$\det(\pm P_\sigma)=\operatorname{sgn}(\sigma)$. Thus $tH=G\setminus H$
+consists of all odd permutation matrices on $V_5$ with one common sign.
+This gives the two stated extensions.
+\end{proof}
+
+\section*{Disclosure}
+Siyuan Li set the research goals and acceptance criteria.
+OpenAI Codex with GPT models developed the proofs, wrote the
+manuscript and conducted the internal reviews.
+There has been no independent human verification.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{Chalmers}
+L.~R. Chalmers,
+\emph{The four-dimensional Borsuk number is five or six},
+2026, \href{https://arxiv.org/abs/2611.17375v1}{arXiv:2611.17375v1}.
+
+\bibitem{Kol}
+D.~Ko\l odziejczyk,
+\emph{Some remarks on the Borsuk conjecture},
+Comment. Math. \textbf{28} (1988), 77--86,
+\href{https://doi.org/10.14708/cm.v28i1.6221}{doi:10.14708/cm.v28i1.6221}.
+
+\bibitem{Pull}
+A.~R. Pullagurla,
+\emph{Four-dimensional sets of diameter one lying close to a plane
+split into five smaller pieces: partial cases of Borsuk's problem
+(computer-assisted)}, 2026,
+\href{https://doi.org/10.5281/zenodo.25570324}{doi:10.5281/zenodo.25570324}.
+
+\bibitem{RR}
+L.~Rastanawi and G.~Rote,
+\emph{Towards a geometric understanding of the 4-dimensional point
+groups}, 2022,
+\href{https://arxiv.org/abs/2205.04965v1}{arXiv:2205.04965v1}.
+
+\bibitem{Tolmachev}
+A.~Tolmachev,
+\emph{Novel upper bounds for Borsuk numbers from contact points
+and spherical partitions}, 2026,
+\href{https://arxiv.org/abs/2611.16775v1}{arXiv:2611.16775v1}.
+
+\end{thebibliography}
+\end{document}
