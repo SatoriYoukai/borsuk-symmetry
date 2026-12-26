@@ -1,0 +1,725 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=29mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},
+ pdftitle={Order bounds for symmetry groups in the four-dimensional Borsuk problem}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\diam}{diam}
+\title{Order bounds for symmetry groups in the\\four-dimensional Borsuk problem}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A bounded set of positive diameter in $\R^4$ splits into at most five
+parts of strictly smaller diameter if its closure has more than
+$32$ Euclidean symmetries. In the presence of an orientation-reversing
+symmetry, more than $20$ suffice. The fractional decrease can be
+chosen uniformly. We first use distances within an orbit to restrict
+the possible pairs of rotation angles. For the remaining double
+rotations of order at least $17$, we construct a cover by five sets
+and verify the angular inequalities by integer interval arithmetic.
+Two three-dimensional representations then give the group bounds.
+\end{abstract}
+
+\section{Results}
+
+Let $X\subset\R^4$ be bounded with
+$D=\diam X=\sup_{x,y\in X}|x-y|>0$. Write $G$ for the group of
+all ambient Euclidean isometries carrying $\overline X$ onto itself,
+and $H$ for its orientation-preserving subgroup. We say that $X$
+admits a \emph{five-part partition with decrease $\delta$} if it
+splits into at most five nonempty parts of diameter at most
+$(1-\delta)D$.
+
+An earlier compactness argument \cite[Theorem~2]{sym} gives an
+absolute bound on $|G|$ when such a partition fails for a suitable
+absolute $\delta>0$. Here we give numerical bounds on the order
+and restrict the action of every element of $H$.
+
+\begin{theorem}\label{main}
+There is an absolute $\delta>0$ such that if $X$ admits no five-part
+partition with decrease $\delta$, then the following statements hold.
+\begin{enumerate}
+\item $|G|\le32$. If $G\ne H$, then $|G|\le20$.
+\item $H$ is trivial, cyclic or a rotational dihedral group.
+Every subgroup of $G$ of odd order is cyclic and has order at most $15$.
+\item For each nonidentity $g\in H$ there are Euclidean coordinates
+on $\C^2=\R^4$ in which
+\begin{equation}\label{normal}
+           g(z,w)=(\zeta z,\zeta^2 w),
+      \qquad \operatorname{ord}(\zeta)=\operatorname{ord}(g)=n,
+      \qquad 2\le n\le16 .
+\end{equation}
+The coordinates may depend on $g$.
+\end{enumerate}
+\end{theorem}
+
+In particular these are necessary conditions for any counterexample
+to the five-part bound with strict decrease. We do not determine
+whether five parts suffice in general. We make no claim of sharpness
+or priority.
+
+\paragraph{Example.}
+Let $\zeta=e^{2\pi i/17}$ and take the union of the two orbits of
+$(\sqrt2,1)$ and $(\sqrt2,1)/2$ under the generator
+$(z,w)\mapsto(\zeta z,\zeta^2w)$. The first orbit has centroid zero and spans
+$\R^4$ by orthogonality of the four distinct frequencies
+$\pm1,\pm2$ modulo $17$. Complex conjugation in both coordinates
+inverts the generator, giving at least $34$ symmetries.
+The least enclosing ball has squared radius $3$ and center zero,
+since the mean squared distance of the first orbit to $y$ is
+$3+|y|^2$. Thus the two orbits remain distinct under the full
+group. Squared distances within the first orbit are
+$9-4(\cos(2\pi j/17)+1/2)^2$, and distances across orbits are
+at most $3\sqrt3/2$. Hence $3/D^2\ge1/3$, beyond the radius
+criterion used below.
+
+\paragraph{Normalization and earlier results.}
+The closure is compact and has the same diameter as $X$. A finite
+cover of the closure gives a partition of $X$ by restriction,
+removing overlaps in order and discarding empty pieces.
+Translate the center of the least enclosing ball to zero and scale
+by $1/D$, writing $K$ for the resulting compact set of diameter
+one. The center exists by minimization of the maximum distance
+and is unique by the squared distance identity at a midpoint.
+All symmetries therefore act orthogonally in these coordinates.
+We identify $G$ with this subgroup of $O(4)$ and $H$ with
+$G\cap SO(4)$.
+
+We use two partition results.
+\begin{itemize}
+\item By \cite[Theorem~1]{sym} there is an absolute $\delta_s>0$
+giving a five-part partition of $K$ with this decrease if $G$ is
+infinite or if $G$ contains a rotation of order at least three
+in one plane fixing its orthogonal complement pointwise. For a
+finite order $m$ one can take a power to get angle $2\pi/m$.
+\item By \cite[Theorem~1]{rad} if $K$ lies in a ball of squared
+radius $0.3163$, it admits such a partition with decrease
+$\delta_r=1-\sqrt{0.9998}$.
+\end{itemize}
+All terminating decimals are exact. The rest of the proof uses
+only these two inputs from earlier work.
+
+\section{Restricting the two rotation angles}
+
+Suppose $K$ admits no five-part partition with decrease
+$\min(\delta_s,\delta_r)$. Then $G$ is finite. Fix a nonidentity
+$g\in H$ of order $n$. In two orthogonal planes $g$ is a pair
+of rotations through $2\pi a/n,2\pi b/n$, where
+$\gcd(a,b,n)=1$. This follows from the real orthogonal normal
+form since both real eigenvalues have even multiplicity whenever
+present. Raising $g$ to the order $n/\gcd(a,n)$ of the first
+rotation produces an element of order $\gcd(a,n)$ acting trivially
+in that plane. Hence both $\gcd(a,n)$ and $\gcd(b,n)$ are at most
+two.
+
+For odd $n$ these two gcds are one. For even $n$ the exponents
+cannot both be odd, since then $g^{n/2}=-I$ and $|x|\le1/2$
+for every $x\in K$, contrary to the radius criterion. They cannot
+both be even either. Thus, after exchanging planes if needed, we
+may write
+\[
+ g(z,w)=(\zeta z,\zeta^k w),\qquad
+ \zeta=e^{2\pi i a/n}\text{ of order }n,\qquad
+ \gcd(k,n)=\gcd(2,n).
+\]
+We can change the sign of $k$ by conjugating the second coordinate.
+For odd $n$ we can also replace $k$ by its inverse modulo $n$ by
+exchanging planes and choosing the new first multiplier as $\zeta$.
+
+For every $(z,w)\in K$ and every integer $j$, comparison with a
+point of the same orbit gives
+\begin{equation}\label{orbit}
+ 2(1-\cos(2\pi j/n))|z|^2+
+ 2(1-\cos(2\pi kj/n))|w|^2\le1 .
+\end{equation}
+If for some list of $j$ the two cosines separately average at most
+$-0.586$, averaging \eqref{orbit} would give
+$|z|^2+|w|^2\le1/3.172<0.3163$. In particular, writing
+$|t|_n=\min_{h\in\Z}|t-hn|$, it suffices to find one $j$ with
+\begin{equation}\label{witness}
+             |j|_n,\ |kj|_n\ge 7n/20 ,
+\end{equation}
+since $\sin(\pi/5)=\sqrt{(5-\sqrt5)/8}>0.586$.
+
+\begin{lemma}\label{arith}
+Under these hypotheses $k$ can be made equal to $2$ modulo $n$
+by the changes of coordinates just described.
+\end{lemma}
+
+\begin{proof}
+Suppose otherwise. For $2\le n\le24$ the following table gives
+the pairs $(k,j)$ to check. To reproduce the list, take
+$0\le k\le n/2$ with $\gcd(k,n)=\gcd(2,n)$, omit $k\equiv\pm2$,
+and for odd $n$ also omit $k^{-1}\equiv\pm2$ and
+$k>|k^{-1}|_n$. Orders with empty lists are suppressed.
+\[
+\begin{array}{r l@{\qquad}r l}
+ n&(k,j)& n&(k,j)\\\hline
+ 5 &(1,2)&10&(4,4)\\
+ 7 &(1,3)&14&(4,5),(6,6)\\
+ 9 &(1,4)&16&(6,7)\\
+ 11&(1,4),(3,5)&18&(4,7),(8,8)\\
+ 13&(1,5),(3,6),(5,*)&20&(6,8)\\
+ 15&(1,6),(4,6)&22&(4,8),(6,9),(8,10),(10,8)\\
+ 17&(1,6),(3,8),(4,6),(5,8)&24&(10,11)\\
+ 19&(1,7),(3,9),(4,7),(7,7)\\
+ 21&(1,8),(4,8),(8,9)\\
+ 23&(1,9),(3,11),(4,9),(5,11),(7,*)
+\end{array}
+\]
+Each numerical $j$ satisfies \eqref{witness}. For $(n,k)=(13,5)$
+take $j=4,6$, giving absolute residue pairs $(4,6),(6,4)$.
+Both averages are
+$-(\sin(3\pi/26)+\cos(\pi/13))/2<-0.586$ since
+$\sin(3\pi/26)>\sin(9/26)>0.33$ by $\sin t\ge t-t^3/6$ for
+$t\ge0$, and $\cos(\pi/13)>\sqrt3/2$.
+For $(23,7)$ take $j=8,11$, giving $(8,10),(11,8)$.
+Residue $8$ gives a cosine below $-1/2$ and residues $10,11$
+give cosines below $-\sqrt3/2$. Again both averages are below
+$-0.586$.
+
+Let $n\ge25$ and suppose \eqref{witness} has no solution.
+The four points $0,k,2k,3k$ are distinct modulo $n$. Some two
+are separated by an arc of length at most $n/4$. Changing the
+sign of $k$ if necessary, we have
+\[
+       uk\equiv d\pmod n,\qquad u\in\{1,2,3\},\quad 1\le d\le n/4 .
+\]
+The interval $[7n/20,13n/20]$ contains $M\ge3n/10-1$ integers.
+Their multiples by $k$ have representatives in $(-7n/20,7n/20)$.
+In a largest residue class of these integers modulo $u$, successive
+integers differ by $u$, so successive representatives differ by
+$d$ since $n-d>7n/10$. Thus
+\[
+  (M/u-1)d<7n/10,\qquad d<\frac{7un}{3n-10-10u}.
+\]
+For $u=1,2$ this gives $d\le3,7$ respectively. For $u=3$ it
+gives $d\le10$, since $d\ge11$ would imply $n\ge44$ and then
+$d<11$.
+
+For odd $n$, if $u=2$ and $d$ is even we first halve $u,d$ in
+the congruence. If both $u,d$ are odd, take $\ell$ nearest to
+$n/2$ and set $j=u\ell$. Then $u\ell/n,d\ell/n$ are within
+$1/8$ of half-integers, giving \eqref{witness}. The pairs $(1,2)$
+and $(2,1)$ are excluded by hypothesis.
+
+For even $n$, $d$ is even, so $u=1$ would give $d=2$.
+If $u=2$, put $h=d/2\in\{1,2,3\}$. Of the two possibilities
+$k\equiv h,n/2+h\pmod n$, the first forces $k\equiv2$ by parity.
+In the second take $j$ nearest to $n/2$ among integers of parity
+opposite to $h$. Then $|j/n-1/2|\le1/n$ and
+$kj/n\equiv j/2+hj/n\pmod1$ is within $3/n$ of a half-integer,
+giving \eqref{witness}.
+
+For the following remaining pairs take $\ell$ nearest to $nt$
+and $j=u\ell$. The last column is a lower bound on $n$, and
+braces denote fractional parts.
+\[
+\begin{array}{c|c|cc|r}
+ (u,d)&t&\{ut\}&\{dt\}&N\\\hline
+ (2,3)&49/250&98/250&147/250&25\\
+ (2,5)&3/10&3/5&1/2&25\\
+ (2,7)&3/14&3/7&1/2&28\\
+ (3,2)&49/250&147/250&98/250&25\\
+ (3,4)&7/50&21/50&14/25&25\\
+ (3,8)&3/16&9/16&1/2&32\\
+ (3,10)&3/20&9/20&1/2&40
+\end{array}
+\]
+The two fractional parts remain in $[7/20,13/20]$ under errors
+of at most $u/(2N),d/(2N)$ respectively, proving \eqref{witness}.
+Finally $(u,d)=(3,6)$ forces $3\mid n$ and
+$k\equiv2+\sigma n/3\pmod n$ with $\sigma=\pm1$.
+Take $j\equiv\sigma\pmod3$ within $3/2$ of $7n/12$. Then $j/n$
+is within $3/(2n)$ of $7/12$, and $kj/n$ is within $3/n$ of
+a half-integer, since $2(7/12)+1/3=3/2$. This gives the last
+contradiction.
+\end{proof}
+
+\section{Double rotations of order at least seventeen}
+
+\begin{proposition}\label{large}
+There is an absolute $\delta_d>0$ such that if $G$ contains
+$(z,w)\mapsto(\zeta z,\zeta^2w)$ in some orthogonal coordinates,
+with $\zeta$ of order $n\ge17$, then $K$ admits a five-part
+partition with decrease $\delta_d$.
+\end{proposition}
+
+We first construct a strict cover for fixed $K$. Two pieces use
+the phase of the first coordinate. The other three use the phase
+of the second coordinate with a correction depending on the first.
+Both the widths and the corrections depend on the relative lengths
+of the two projections.
+
+\subsection{Necessary conditions on a diameter pair}
+
+Take a power so that $\zeta=e^{2\pi i/n}$. Angles in this section
+and in the appendix are measured in degrees, except that derivatives
+and Taylor estimates use radians. Write
+\[
+ x=R(\sin a\,e^{iu},\cos a\,e^{iv}),\qquad 0\le a\le90,\quad R=|x|.
+\]
+Here $e^{iu}$ denotes the unit complex number of argument $u$
+degrees. Phases of zero coordinates are arbitrary, as is $a$ when
+$R=0$. Write $(T,b,u',v')$ for the parameters of a second point.
+With $\Gamma_n=\{360j/n:0\le j<n,\ j\in\Z\}$, the distances
+within the first orbit imply, for $q=\sin^2 a$,
+\begin{equation}\label{radius}
+ R^2 H_n(q)\le1,\qquad
+ H_n(q)=\max_{t\in\Gamma_n}2[q(1-\cos t)+(1-q)(1-\cos 2t)].
+\end{equation}
+The expression being maximized has mean two and vanishes at zero.
+Thus $H_n(q)>2$. In a diameter pair both radii are positive and
+the points cannot be supported on disjoint coordinates, since
+$R^2+T^2<1$.
+
+Let $U,V$ be $u'-u,v'-v$ modulo $360$, allowing simultaneous
+negation to achieve $0\le U\le180$, $0\le V\le360$. Put
+\[
+ A=\sin a\sin b,\quad B=\cos a\cos b,\quad
+ f(t)=A\cos(U+t)+B\cos(V+2t).
+\]
+A diameter pair satisfies
+\begin{equation}\label{dist}
+ 1=R^2+T^2-2RT f(0),\qquad f(0)=\min_{t\in\Gamma_n}f(t),
+\end{equation}
+since rotating the second point cannot increase the distance and
+$\Gamma_n$ is closed under negation modulo $360$.
+In particular we cannot have both
+\begin{equation}\label{one}
+          U<180(1-1/n)\qquad\text{and}\qquad V<180(1-2/n).
+\end{equation}
+Otherwise $t=360/n$ decreases both cosines strictly, and $A+B>0$.
+
+For $n\ge33$ take $\eps=91/10000>(\pi/33)^2$. We use
+\begin{equation}\label{peak}
+ H_n(q)\ge H(q)-\eps(4-3q),\qquad
+ H(q)=
+ \begin{cases}
+ 4-2q+q^2/[4(1-q)]&0\le q\le4/5,\\
+ 4q&4/5\le q\le1 .
+ \end{cases}
+\end{equation}
+Indeed $H$ is the maximum over all real angles in \eqref{radius},
+obtained by maximizing a quadratic in $\cos t$ on $[-1,1]$.
+It decreases up to $q=2/3$ and then increases, with minimum
+three, by differentiation. At a maximizing angle the first
+derivative vanishes, and the absolute second derivative is bounded
+by $2(4-3q)$ everywhere. Take a grid angle within $\pi/n$ radians.
+
+Similarly $|f''|\le A+4B$. Taking a grid angle near a global
+minimum and using \eqref{dist} gives
+$2(f(0)-f(t))\le\eps(A+4B)$ for every real $t$ if $n\ge33$.
+For $17\le n\le32$ put $\eps=0$ and use this inequality only
+for $t\in\Gamma_n$. In either case the inequality becomes
+\begin{equation}\label{gain}
+ A[4\sin(t/2)\sin(U+t/2)-\eps]+
+ B[4\sin t\sin(V+t)-4\eps]\le0.
+\end{equation}
+
+\subsection{Five angular restrictions}
+
+Choose a row for each endpoint according to $a$ or $b$ in the
+following table of closed intervals. At a common endpoint either
+row is allowed. Denote the widths and shifts by $(W,s),(W',s')$.
+\[
+\begin{array}{r|c|rr@{\qquad\qquad}r|c|rr}
+ i&\text{interval}&W&s&i&\text{interval}&W&s\\\hline
+ 0 &[0,20]&0&0&10 &[60,61]&111&25\\
+ 1 &[20,44]&77&5&11 &[61,62]&113&25\\
+ 2 &[44,49]&92&12&12 &[62,63]&115&25\\
+ 3 &[49,52]&96&12&13 &[63,64]&117&25\\
+ 4 &[52,54]&98&17&14 &[64,66]&120&25\\
+ 5 &[54,56]&101&22&15 &[66,68]&124&25\\
+ 6 &[56,57]&104&25&16 &[68,70]&128&25\\
+ 7 &[57,58]&106&25&17 &[70,74]&133&25\\
+ 8 &[58,59]&107&25&18 &[74,78]&140&25\\
+ 9 &[59,60]&109&25&19 &[78,90]&148&25
+\end{array}
+\]
+
+\begin{lemma}\label{angles}
+For a diameter pair, set $p=s+s'$, $r=|s-s'|$ and
+$w=\min(W,W')$. Every choice of the allowed parameters satisfies
+the following implications.
+\[
+\begin{array}{c|l|l}
+ &\text{hypothesis}&\text{conclusion}\\\hline
+ 0&w=0&120+p<V<240-p\\
+ 1&w>0&U>\max(W,W')\\
+ 2&w>0,\ U\le360-W-W'&120+p<V<240+p\\
+ 3&w>0,\ U\ge W+W'&120-p<V<240-p\\
+ 4&0<w<90,\ U\le180-w&120+r<V<240-r
+\end{array}
+\]
+\end{lemma}
+
+The proof by exhaustive subdivision of closed intervals is in
+Appendix~\ref{check}. The signs in rows 2 and 3 account for the
+choice of direction in the definition of $U$.
+
+\subsection{The cover}
+
+Use representatives $0\le u,v\le360$. Form the first two pieces
+from points with $W>0$ and, respectively,
+\[
+                 0\le u\le W,\qquad 360-W\le u\le360 .
+\]
+For the other three pieces use an auxiliary phase $\psi$ modulo
+$360$, according to the following table.
+\[
+ \begin{array}{c|l}
+ \psi&\text{condition}\\\hline
+ v&W=0\\
+ v+s&W>0,\ W\le u\le180\\
+ v-s&W>0,\ 180\le u\le360-W .
+ \end{array}
+\]
+The three pieces correspond to the closed arcs $[0,120]$,
+$[120,240]$, $[240,360]$ for $\psi$. Include a point whenever
+some allowed representation puts it in the piece. These five
+pieces cover $K$. Each is compact, being the intersection of $K$
+with the continuous image of a finite union of closed subsets of
+the compact parameter box $[0,1]\times[0,90]\times[0,360]^2$.
+
+Suppose two points at distance one lie in the same piece and
+choose parameters witnessing membership. In either of the first
+two pieces $U\le\max(W,W')$, contrary to row 1 of
+Lemma~\ref{angles}. In any of the last three pieces the circular
+distance between the auxiliary phases is at most $120$. If one
+width is zero, row 0 rules this out since the shifts change the
+distance by at most $p$.
+
+For two positive widths and equal signs of the shifts,
+$U\le180-w$. If $w\ge90$, this contradicts row 1. Otherwise
+row 4 implies that the second phases are at circular distance
+greater than $120+r$, while the shifts change it by at most $r$.
+For opposite signs, order the points with the positive shift
+first. We have $0\le\Delta=u'-u\le360-W-W'$. If $\Delta\le180$,
+use $U=\Delta$ and $V=v'-v$ modulo $360$. By row 2 the auxiliary
+difference $V-p$ lies strictly between $120$ and $240$.
+If $\Delta>180$, use $U=360-\Delta\ge W+W'$ and $V=v-v'$
+modulo $360$. By row 3 the reversed auxiliary difference $V+p$
+again lies strictly between $120$ and $240$. Both alternatives
+are impossible. Each nonempty compact piece thus has diameter
+strictly below one.
+
+\subsection{Uniform decrease}
+
+To finish Proposition~\ref{large}, suppose for each $j\ge2$ there
+is a normalized $K_j$ in the stated coordinates with order
+$n_j\ge17$ and no five-part partition with decrease $1/j$.
+All $K_j$ lie in the closed unit ball since a unit ball about
+any point of a diameter-one set encloses it. Pass to a Hausdorff
+convergent subsequence with limit $K_\infty$ of diameter one.
+For completeness, the distance functions on the ball have a
+uniformly convergent subsequence by boundedness and the common
+Lipschitz constant one, using a diagonal subsequence on a
+countable dense set and finite nets. The zero set of the limit
+contains every limit of a converging sequence of points along
+the subsequence, hence is nonempty. Uniform convergence makes
+its points uniformly close to $K_j$, and compactness gives the
+reverse inclusion up to a distance tending to zero. Diameters
+differ by at most twice the Hausdorff distance.
+
+Write $Q_t(z,w)=(e^{it}z,e^{2it}w)$. Passing to another subsequence,
+either $n_j=n$ is constant or $n_j\to\infty$. In the first case
+$Q_{360/n}$ preserves $K_\infty$, so the cover just constructed
+applies. In the second case every $t$ is a limit modulo $360$
+of $t_j\in\Gamma_{n_j}$. Since $Q_{t_j}K_j=K_j$ and the maps
+converge uniformly on the ball, $Q_t K_\infty=K_\infty$.
+Now \cite[Theorem~1]{sym} applies by infinite symmetry.
+In either case we have a cover of $K_\infty$ by at most five
+sets of diameter at most $1-\eta$ for some $\eta>0$. Their
+$\eta/4$-neighborhoods cover $K_j$ for large $j$ and have diameter
+at most $1-\eta/2$. Restricting and removing overlaps contradicts
+the choice of $K_j$. This proves Proposition~\ref{large}.
+
+\section{From element orders to group order}
+
+Set
+\[
+                \delta=\min(\delta_s,\delta_r,\delta_d)
+\]
+and suppose $X$ has no five-part partition with this decrease.
+Neither does $K$. The reductions in Section~2 and
+Lemma~\ref{arith} give the form \eqref{normal} for every
+nonidentity element of $H$, and Proposition~\ref{large} gives
+$n\le16$. We use two three-dimensional actions to control how
+many such elements can occur together.
+
+\paragraph{Two rotation representations.}
+Give $\bigwedge^2\R^4$ the inner product for which
+$e_{ij}=e_i\wedge e_j$, $i<j$, form an orthonormal basis for
+an oriented orthonormal frame. Define $*$ by
+$\langle *u,v\rangle\,e_1\wedge e_2\wedge e_3\wedge e_4=u\wedge v$.
+It interchanges complementary basis pairs up to signs and has
+two three-dimensional eigenspaces for $+1,-1$. The action of
+$H$ commutes with $*$, giving representations $\pi_+,\pi_-$.
+
+For rotations through $\alpha,\beta$ in the two coordinate planes,
+each eigenspace has a fixed vector $e_{12}\pm e_{34}$ and the
+orthogonal plane in it is spanned by the real and imaginary parts
+of
+\[
+           (e_1+i e_2)\wedge(e_3\pm i e_4).
+\]
+These complex vectors acquire factors $e^{-i(\alpha\pm\beta)}$,
+using radian angles here. Reversing the frame orientation
+interchanges the eigenspaces. Thus both images lie in $SO(3)$
+and the two rotation angles for \eqref{normal}, up to signs
+and interchange, are $\theta,3\theta$ where $\zeta=e^{i\theta}$.
+In particular the joint action is faithful. Every nonidentity
+element of either kernel has order three, and every element of
+order three belongs to one of the kernels.
+
+\paragraph{Odd orders.}
+For a nontrivial finite $F\subset SO(3)$ consider the points
+of the unit sphere with nontrivial stabilizer. Take one from each
+orbit and write $m_i$ for the orders of their stabilizers. These
+are cyclic groups of rotations about the corresponding axes.
+Counting incidences between points and nonidentity rotations
+fixing them gives
+\begin{equation}\label{count}
+            \sum_i(1-1/m_i)=2-2/|F|,
+\end{equation}
+since each rotation fixes two points and an orbit contributes
+$(|F|/m_i)(m_i-1)$ incidences. There must be two or three
+orbits, as $2\le m_i\le |F|$. For odd $|F|$ each $m_i\ge3$,
+so there are two, both with $m_i=|F|$. Hence $F$ is cyclic.
+
+Every odd-order subgroup $P$ of $G$ lies in $H$ by the determinant.
+Its two images are cyclic, so joint faithfulness implies that
+$P$ is abelian. The commuting complexified matrices have a common
+eigenvector, by successively restricting to invariant eigenspaces.
+Its eigenvalues give a character $P\to S^1$ with trivial kernel,
+since \eqref{normal} has no eigenvalue one at odd orders $n>1$.
+Thus $P$ is cyclic, and its generator has order at most $15$.
+
+\paragraph{An invariant axis.}
+Each kernel has odd order by pairing nonidentity elements with
+their inverses. It is therefore cyclic and has order at most
+three. If both kernels were nontrivial, they would commute since
+their commutators lie in their trivial intersection. They would
+then generate a noncyclic subgroup of order nine, a contradiction.
+Identify $H$ with its image under a faithful one of the two
+representations.
+
+If the other kernel is nontrivial, its common rotation axis is
+preserved by $H$ by normality. If both kernels are trivial, $H$
+has no element of order three. For $H\ne1$ apply \eqref{count}
+with $F=H$. With two orbits the whole group fixes a direction.
+With three the reciprocals $1/m_i$ sum to more than one.
+Since none of the $m_i$ equals three, two must equal two.
+The remaining stabilizer has order $|H|/2$ by \eqref{count}.
+It is normal and nontrivial, so its axis is preserved by $H$.
+
+Consequently for nontrivial $H$ the subgroup fixing a chosen
+direction on the invariant axis is cyclic. Any element reversing
+the direction acts on the perpendicular plane by a reflection.
+It has order two and conjugates that cyclic subgroup by inversion.
+Thus $H$ is cyclic or rotational dihedral. If $m$ is the largest
+element order in $H$, with $m=1$ for the trivial group, then
+\[
+                       |H|\le2m\le32.
+\]
+For $m\ge3$ the elements of order greater than two generate a
+characteristic cyclic subgroup of order $m$.
+
+\paragraph{Orientation reversal.}
+If $G\ne H$, then $|G|=2|H|\le4m$, enough if $m\le4$. Suppose
+$m\ge5$. The characteristic cyclic subgroup just found is normal
+in $G$. Write a generator $g$ as in \eqref{normal}, of order $m$.
+For $h\in G\setminus H$ one has $hgh^{-1}=g^u$ with $u$ a
+unit modulo $m$. The eigenvalues
+$\zeta,\bar\zeta,\zeta^2,\bar\zeta^2$ are distinct and nonreal.
+The same holds for $g^u$. The two real rotation planes are
+therefore unique up to interchange and common to the two maps.
+Thus $h$ preserves or interchanges these planes. The interchange
+of two planes has positive determinant, so exactly one of the
+two plane maps reverses orientation.
+
+If $h$ preserves the planes separately, comparison of the two
+multipliers gives $u\equiv\sigma$, $2u\equiv-2\sigma\pmod m$
+for $\sigma=\pm1$. This implies $m\mid4$, impossible.
+If $h$ interchanges the planes, the congruences are
+$u\equiv2\sigma$, $2u\equiv-\sigma\pmod m$, forcing $m\mid5$.
+Hence $m=5$ and $|G|\le20$. This proves Theorem~\ref{main}.
+
+\appendix
+\section{Verification of the angular restrictions}\label{check}
+
+We prove Lemma~\ref{angles} by ruling out the failure of each
+implication using \eqref{radius}--\eqref{gain}. The accompanying
+\texttt{angles.py} uses integers and the Python standard library.
+To reproduce \texttt{angles.txt}, run
+\begin{center}
+\texttt{python -B angles.py}
+\end{center}
+with Python 3.10 or later. The first run covers all $n\ge33$
+together. The remaining runs treat $n=32,\ldots,17$ separately.
+
+\subsection{Initial boxes and subdivision}
+
+For each run \texttt{certify} takes pairs of rows $i\ge j$ from
+the width table, using \texttt{ENDS}, \texttt{WIDTH} and
+\texttt{SHIFT}. This suffices because the necessary conditions are
+symmetric in $(a,R),(b,T)$ with $U,V$ held fixed. Each closed
+box has coordinates $a,b,U,V$, the first two initially in the
+row intervals. Intersect the hypothesis on $U$ with $[0,180]$.
+For restriction 1 take $[0,\max(W,W')]$ for $U$ and $[0,360]$
+for $V$. For all other restrictions with conclusion $l<V<r'$
+the function \texttt{outside} uses both $[0,l]$ and $[r',360]$
+for $V$. In restriction 0 one has $j=0$ and $s'=0$.
+Restriction 3 is vacuous if $W+W'>180$.
+
+Use $M=4096n$ ticks per degree, with $n=33$ for the combined
+run. This is the variable \texttt{D} in the program. Initial
+endpoints and, for separate runs, grid angles and their halves
+are exact in ticks. The function \texttt{verify} tests a box
+by \texttt{impossible}. If the test fails, it selects a coordinate
+of length at least two ticks, maximizing length with double weight
+on $a,b$. It splits at the floor of the midpoint, putting both
+closed children on the stack. If no coordinate can be split,
+the program raises an exception. The union of the children is
+the parent, so the procedure treats all real angles, including
+common boundaries.
+
+\subsection{Integer enclosures}
+
+Use the scale $S=10^{16}$. The function \texttt{sin0} reduces a
+tick argument by symmetry to $0\le j\le90M$ and computes
+\[
+      x=\left\lfloor\frac{31415926535897932\,j}{180M}\right\rfloor .
+\]
+Then $x/S$ is within $2/S$ of the true radian argument. To check
+$31415926535897932<S\pi<31415926535897933$, use
+$\pi=16\arctan(1/5)-4\arctan(1/239)$, which follows by the
+tangent addition formula with the angle on the right divided
+by four in $(0,\pi/2)$. For both arctangents substitute the
+lower bound $\sum_{i=0}^{13}(-1)^i t^{2i+1}/(2i+1)$ and the
+upper bound obtained by adding $t^{29}/29$, reversing bounds
+for the negative coefficient.
+
+Starting with $x$, the program sums the first twelve nonzero
+terms of the sine series with alternating signs, computing the
+next magnitude by multiplying by $x^2/[S^2(2i)(2i+1)]$ and
+rounding down for $1\le i\le11$. Each multiplier is below $1/2$,
+so each magnitude has accumulated error below two scaled units.
+The scaled truncation error is at most $S(1.58)^{25}/25!<1$.
+Since sine is $1$-Lipschitz in radians, the total error is below
+$2+24+1<64$ units. Thus \texttt{positive} uses the result plus
+or minus $64$, clipped to $[0,S]$, for first-quadrant values.
+On any closed interval \texttt{low} returns $-S$ if the interval
+contains $270+360k$ degrees for some integer $k$. Otherwise the
+smaller endpoint approximation minus $64$, bounded below by $-S$,
+is a lower bound. Cosine uses a shift of $90$ degrees. The caches
+are cleared when the tick scale changes.
+
+For nonnegative intervals \texttt{times} multiplies corresponding
+endpoints and divides by $S$, rounding outwards.
+The function \texttt{lower\_product} multiplies a nonnegative
+interval by a lower bound for another factor, using the lower
+endpoint if the bound is nonnegative and the upper one otherwise,
+without rescaling.
+
+\subsection{Radius and exclusion tests}
+
+The function \texttt{radii} encloses $\sin a,\cos a$ by
+monotonicity and obtains an interval for $q=\sin^2 a$. For
+separate runs it uses lower bounds on $1-\cos t,1-\cos 2t$
+in \eqref{radius} for each nonzero grid angle. The resulting
+affine function is minimized at the appropriate endpoint of the
+$q$ interval. The maximum of these lower bounds, rounded down,
+bounds $H_n$ from below. For the combined run use three as the
+lower bound for $H$ if the interval contains $2/3$, and otherwise
+the smaller of the endpoint lower bounds from \texttt{peak},
+which rounds the quotient in \eqref{peak} down. Subtract the
+penalty $\eps(4-3q)$ at the left endpoint rounded up. If the
+resulting lower bound for $H_n$ is $L/S$, the program checks
+$2S<L\le4S$ and uses the integer square root to obtain
+\[
+                R\le\frac{\lfloor\sqrt{\lfloor S^3/L\rfloor}\rfloor+1}{S}.
+\]
+The same procedure bounds $T$ from $b$.
+
+There are three ways for \texttt{impossible} to exclude a box.
+\begin{enumerate}
+\item Enclose $A,B$ by nonnegative multiplication and use lower
+bounds on the cosines to bound $f(0)$ from below. Take the smaller
+of this bound and zero. With this nonpositive value in place of
+$f(0)$ the expression in \eqref{dist} increases with $R,T$.
+Substitute their upper bounds and exclude if the result is strictly
+less than one, comparing at scale $S^4$.
+\item Exclude if both upper endpoints satisfy \eqref{one}. Taking
+$n=33$ for this test in the combined run is valid since both
+thresholds increase with $n$.
+\item Exclude if \texttt{gain} proves the left side of
+\eqref{gain} strictly positive throughout the box for any allowed
+trial angle $0<t<360$. The angle has an even tick count, so
+$\sin(t/2)$ is bounded by reflection to the first quadrant.
+For $t>180$ replace $\sin t$ by its absolute value and add $180$
+to $V+t$, preserving the product. Thus \texttt{positive},
+\texttt{low} and \texttt{lower\_product} give lower bounds for
+the two sine products at scale $S^2$. After multiplying by four
+and subtracting the penalties, multiply by the intervals for
+$A,B$ using \texttt{lower\_product} and add at scale $S^3$.
+\end{enumerate}
+
+Separate runs try the nonzero angles in $\Gamma_n$. For the
+combined run let $u_0,v_0$ be the midpoints of the $U,V$ intervals
+rounded down to ticks. The program chooses $t_0$ from
+$2,8,\ldots,356$ by minimizing an approximation to $f$ using
+these phases and midpoint coefficients. It tries
+\[
+ t_0,\quad 180,\quad 180-u_0,\quad 360-2u_0,\quad t_0-3,\quad t_0+3
+\]
+rounded down to even ticks and restricted to $(0,360)$. Only
+the lower bound over the whole box is used for exclusion, so
+the accuracy of the trial selection is immaterial.
+
+Each of the seventeen runs printed \texttt{PASS}. The five final
+entries of each line count the boxes tested for restrictions
+0 through 4, including parents before subdivision. Their column
+totals in \texttt{angles.txt} are
+\[
+               1364,\quad 69266,\quad 17678,\quad 190,\quad 648,
+\]
+or $89\,146$ boxes in all. Thus all the closed regions representing
+failures have been excluded, proving Lemma~\ref{angles}.
+
+\section*{Disclosure}
+Siyuan Li set the research goals and acceptance criteria.
+OpenAI Codex with GPT models developed the proofs, wrote the
+manuscript and conducted the internal reviews.
+There has been no independent human verification.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{sym}
+S.~Li,
+\emph{Borsuk partitions of symmetric sets in four dimensions},
+2026,
+\href{https://github.com/SatoriYoukai/borsuk-symmetry/tree/417c617f442eb2ffdccf4964da17c2cc7321aa7d}{version \texttt{417c617f442e}}.
+
+\bibitem{rad}
+S.~Li,
+\emph{Tetrahedral fans and five-part Borsuk partitions in four
+dimensions}, 2026,
+\href{https://github.com/SatoriYoukai/borsuk-small-radius/tree/80bb9a5aa82dc943baa8f1d7394f81b0e552c947}{version \texttt{80bb9a5aa82d}}.
+
+\end{thebibliography}
+\end{document}

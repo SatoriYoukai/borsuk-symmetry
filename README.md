@@ -2,61 +2,80 @@
 
 Siyuan Li
 
-The [paper](main.pdf) and its [LaTeX source](main.tex) prove that a bounded
-set of positive diameter in four-dimensional Euclidean space admits a
-partition into at most five parts of strictly smaller diameter under any
-one of three hypotheses.
+This repository contains two papers about bounded sets of positive
+diameter $D$ in four-dimensional Euclidean space. A symmetry is an
+ambient Euclidean isometry taking a set onto itself. The symmetry group
+we count is that of the closure, including isometries that fix every
+point.
 
-* Its Euclidean symmetries act transitively on the points.
-* Its closure has infinitely many Euclidean symmetries.
-* Its closure is invariant under a rotation of finite order at least three
-  fixing a plane pointwise.
+## Order bounds
 
-The fractional decrease can be chosen uniformly across all three classes.
-The five vertices of a regular 4-simplex show that five parts can be
-necessary in the first class.
+The [second paper](order.pdf) ([source](order.tex)) proves that **more
+than 32 symmetries** suffice for a partition into at most five parts of
+strictly smaller diameter. If the group contains an orientation-reversing
+isometry, **more than 20** suffice. The decrease as a fraction of $D$
+can be chosen uniformly. No numerical value is given for that fraction.
 
-Theorem 2 gives a further restriction on any counterexample to the general
-five-part bound. Its closure would have at most an absolute number of
-symmetries. After centering and scaling to diameter one, its Hausdorff
-distance from its image under a small rotation would be bounded below
-by a positive constant times the operator norm of the change from the
-identity. The proof gives no numerical values for these constants.
+For a counterexample, the orientation-preserving subgroup would have to
+be trivial, cyclic or dihedral. Each nonidentity element of this subgroup
+would act in suitable Euclidean coordinates as
 
-Whether every bounded set of positive diameter in four dimensions can be
-partitioned into five smaller parts remains unresolved here. The paper
-makes no claim of priority.
+$$
+(z,w)\longmapsto(\zeta z,\zeta^2 w),\qquad
+2\leq \operatorname{ord}(\zeta)\leq16.
+$$
 
-## Proof
+The coordinates may depend on the element. No sharpness claim is made
+for the order bounds. The proof works with arbitrarily many orbits.
+It uses the first paper and the
+[small-radius theorem and its verifier](https://github.com/SatoriYoukai/borsuk-small-radius/tree/80bb9a5aa82dc943baa8f1d7394f81b0e552c947).
 
-Sections 2–4 color finite orbits. The product of two circles leads to a
-bipartite graph drawn on a torus. A group that interchanges the two
-coordinate planes can move points between two different tori. That case
-uses a lattice of angular translations and an explicit coloring in the
-exceptional order-five case. Appendix A proves the group classification
-needed for the reduction.
+## The first paper
 
-Sections 5–6 construct compact covers for rotations, including a circle
-acting with angular speeds in the ratio 1 to 2. Compactness ensures that
-the supremum of distances in each piece decreases strictly. Section 7
-passes from almost symmetries to an exact one-parameter group in a limit
-and proves the uniform bounds.
+The [first paper](main.pdf) ([source](main.tex)) proves a uniform
+five-part bound under any one of three hypotheses.
 
-## Build
+* The symmetries of the set act transitively on its points.
+* Its closure has infinitely many symmetries.
+* Its closure is invariant under a rotation of finite order at least
+  three fixing a plane pointwise.
 
-The proof is self-contained and requires no computational certificates.
-To rebuild the PDF with Tectonic, run the following command in this directory.
+Its Theorem 2 gives a further obstruction to approximate symmetries
+near the identity in terms of Hausdorff distance. It also gives an
+unspecified upper bound on the number of symmetries of a
+counterexample. The second paper supplies the numerical bounds above.
+The first paper is self-contained and uses no numerical verification.
+
+## Verification and builds
+
+Run the following command in this directory with Python 3.10 or later.
+The [verifier](angles.py) uses only integer arithmetic and the standard
+library. It checks closed intervals of angles, including their endpoints.
+
+~~~sh
+python -IBS angles.py
+~~~
+
+Compare the output with [angles.txt](angles.txt). The first line covers
+all orders at least 33. The remaining sixteen lines cover the individual
+orders from 32 down to 17. In each line the five counts correspond to
+the five exclusions in the paper, numbered 0 through 4. Together they
+count 89,146 boxes including parents of subdivided boxes.
+
+To rebuild both papers with Tectonic, run these commands.
 
 ~~~sh
 tectonic -X compile --untrusted main.tex
+tectonic -X compile --untrusted order.tex
 ~~~
 
-The supplied PDF was built with Tectonic 0.17.0. A fresh build can have
-different metadata.
+The PDF metadata can differ between builds. [SHA256SUMS](SHA256SUMS)
+lists the digests of the distributed files.
 
-## Disclosure
+## Scope and disclosure
 
-Siyuan Li set the research goals and acceptance criteria.
-OpenAI Codex with GPT models developed the proofs, wrote the manuscript
-and conducted the internal reviews. There has been no independent human
-verification.
+The general four-dimensional Borsuk problem remains unresolved here.
+No priority claim is made. Siyuan Li organized the research and set the
+goals and acceptance criteria. OpenAI Codex with GPT models developed
+the proofs, wrote the manuscripts and verifier, and carried out the
+internal reviews. There has been no independent human verification.
