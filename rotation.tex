@@ -1,0 +1,352 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=29mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},
+  pdftitle={Five-part Borsuk partitions from one rotated image in four dimensions}}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\DeclareMathOperator{\diam}{diam}
+\title{Five-part Borsuk partitions from one\\rotated image in four dimensions}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $T$ turn one plane through a right angle and the orthogonal plane
+through a half-turn. If adjoining $TX$ to a bounded set $X$ increases
+its positive diameter by a sufficiently small fraction, then $X$ splits
+into at most five parts of uniformly smaller diameter. No bound on
+the diameter of the full orbit is needed. Four quadrants suffice away
+from a plane. Near the plane we use a fifth color and change the
+quadrants along two short arcs. As a consequence, a counterexample
+to the four-dimensional five-part bound would have at most thirty
+symmetries of its closure.
+\end{abstract}
+
+\section{One image}
+
+Write $D=\diam X=\sup_{x,y\in X}|x-y|$, where $X\subset\R^4$ and
+$0<D<\infty$. By a partition with decrease $\delta$ we mean a
+partition into at most five nonempty parts, each of diameter at
+most $(1-\delta)D$.
+
+\begin{theorem}\label{single}
+There are absolute constants $\varepsilon,\delta>0$ with the following
+property. If, in some Euclidean coordinates on $\C^2$,
+\[
+  T(z,w)=(iz,-w),\qquad
+  \diam(X\cup TX)\le (1+\varepsilon)D ,
+\]
+then $X$ admits a partition with decrease $\delta$.
+\end{theorem}
+
+In particular the theorem applies when $T$ preserves $\overline X$.
+Earlier work treats the full circle of rotations through angles
+$(t,2t)$ \cite[Section~6]{sym} and cyclic subgroups of order at
+least $17$ \cite{order}. The one-image hypothesis is analogous to
+the hyperplane reflection test in \cite{mirror}. Here a second
+application of the isometry can increase the diameter even when
+the first image costs nothing (Section~\ref{example}).
+We give no numerical constants and make no claim of priority.
+The general four-dimensional problem remains open in this paper.
+
+\section{Four colors off a plane}\label{start}
+
+First take a compact $K\subset\C^2$ with
+$\diam K=\diam(K\cup TK)=1$. A pair at distance one in $K$ will
+be called an edge. For $x=(z_x,w_x)\in K$ put
+\[
+ r_x=|z_x|,\qquad s_x=|w_x|,\qquad
+ d_x=\tfrac12-r_x^2-2s_x^2=\tfrac12(1-|x-Tx|^2)\ge0.
+\]
+We call a point saturated if $d_x=0$. For $x,y\in K$, expansion gives
+\begin{align}
+ 1-|x-y|^2&=d_x+d_y+|w_x+w_y|^2+2z_x\cdot z_y,\label{id}\\
+ 2|\det(z_x,z_y)|&\le d_x+d_y+|w_x-w_y|^2.\label{cross}
+\end{align}
+Here the dot product and determinant are real. For \eqref{cross},
+expand the two inequalities $|x-Ty|,|Tx-y|\le1$.
+
+On an edge with $r_x=0$, equation~\eqref{id} forces $d_x=d_y=0$
+and $w_y=-w_x$, hence $s_x=s_y=1/2$ and $r_y=0$.
+Off this plane, the angle $\alpha$ between $z_x$ and $z_y$ on
+an edge is at least $\pi/2$, with equality only at two saturated
+points. Thus four half-open quadrants already color the off-plane
+edges, and the edges in the plane form a matching. We will use
+compact sets to ensure a strict decrease of the diameter supremum.
+
+\begin{lemma}\label{quadrants}
+In any open interval one can choose $\theta$ such that each of
+the four closed quadrants centered at
+$\theta_j=\theta+(j-1)\pi/2$, $1\le j\le4$, contains no two
+$z$-directions of the endpoints of an off-plane edge.
+\end{lemma}
+
+\begin{proof}
+It is enough to avoid all saturated directions on the boundary rays.
+Restrict to saturated points with $r\ge 1/n$. By \eqref{cross},
+the direction of $z$ modulo $\pi$ is a function of $w$ on a compact
+planar set $E$. Two values have angular distance at most
+$C_n|w-w'|^2$, since $\sin t\ge 2t/\pi$ for $0\le t\le\pi/2$.
+
+We include the grid argument of \cite[Section~5]{sym} to show that
+the image has length zero. Use a square grid of mesh
+$l$ and subdivide every square meeting $E$ into $N^2$ equal squares.
+If each small square meets $E$, join any two points of $E$ in the
+large square by a chain in $E$ through adjacent small squares.
+At most $2N+1$ steps of length at most $3l/N$ suffice, so the
+image has diameter $O_n(l^2/N)$. These squares contribute total
+length $O_n(1/N)$ to a covering by arcs. Each remaining large
+square has at least $l^2/N^2$ of area outside $E$, and its image
+on $E$ has diameter $O_n(l^2)$. The total such outside area tends
+to zero with $l$, by compactness of $E$. Thus for fixed $N$ the
+second contribution tends to zero. Now let $N$ tend to infinity
+and take a countable union over $n$. The forbidden choices of
+$\theta$ still have measure zero.
+\end{proof}
+
+\section{Extending the cover}
+
+Call the four quadrants from Lemma~\ref{quadrants} the ordinary
+sectors, numbered by their centers. They suffice on $r\ge a$ for
+any $a>0$. As $r$ tends to zero, every sector can approach both
+ends of an edge in the plane $z=0$. We give one arc of the
+$w$-circle a fifth color, keep the ordinary sectors on a shorter
+opposite arc, and separate the colors near the two gaps.
+
+\subsection{Which arcs can be joined by an edge?}
+
+Measure $v=\arg w$ from a reference direction still to be chosen,
+modulo $2\pi$. For $r\le a$ use the following closed arcs, where
+$0<e<\pi/12$.
+\[
+\begin{array}{c|c|l}
+ &v&\text{rule}\\ \hline
+ A&[-2e,e]&\text{favor odd colors}\\
+ F&[e,\pi-e]&\text{color 5}\\
+ B&[\pi-e,\pi+2e]&\text{favor even colors}\\
+ U&[\pi+2e,2\pi-2e]&\text{ordinary sectors}
+\end{array}
+\]
+Every rule applies on its whole closed domain. In particular at $r=a$
+the outer ordinary rule also applies. At a zero coordinate any phase
+is allowed. These conventions preserve compactness for closed
+conditions on the phases, by projection from a product with circles.
+
+Take $a$ and $a/e$ sufficiently small. On every edge having an end
+with $r\le a$, both $s$-values exceed $1/4$. Indeed a limiting edge
+with one end in $z=0$ has both $s$-values equal to $1/2$. If both
+$r$-values are at most $a$, then \eqref{id} gives
+$|w_x+w_y|\le\sqrt2 a$. Consequently $v_y$ differs from $v_x+\pi$
+by less than $e/2$, since the squared norm of this sum is
+$(s_x-s_y)^2+4s_xs_y\sin^2((v_y-v_x-\pi)/2)$.
+The only possible unordered arc pairs on such an edge are
+\[
+                         AB,\quad AF,\quad BF,\quad FU .
+\]
+Indeed the opposite of $U$, enlarged on both sides by $e/2$, is
+inside $F$. The enlarged opposites of $A$ and $B$ lie respectively
+in $B\cup F$ and $A\cup F$, and that of $F$ misses $F$.
+
+It remains to separate colors across $AB$ and between either short
+arc and the ordinary sectors for $r\ge a$. All other comparisons
+follow from the arc list and Lemma~\ref{quadrants}.
+
+\subsection{When the angle has a uniform margin}
+
+Suppose there are $\rho>0$ and $0<\lambda<1$ such that
+$d\ge\lambda r^2$ for $0<r\le\rho$. Choose any admissible $\theta$,
+reference direction and fixed $e$. By compactness of the edge set,
+take $a$ small enough that on every edge meeting $r\le a$ both
+$r$-values are at most $\rho$. On such an off-plane edge,
+\[
+ -\cos\alpha\ \ge\ \lambda\frac{r_x^2+r_y^2}{2r_xr_y}
+ \ \ge\ \lambda,\qquad
+ |\log r_x-\log r_y|\le\log(2/\lambda).
+\]
+Choose $\mu>0$ with $\mu\log(2/\lambda)<\arcsin\lambda$ and set
+\[
+ f(r)=\min\{\pi/4,\ \mu\max(0,\log(a/r))\},\qquad f(0)=\pi/4 .
+\]
+On $A$ give odd sectors half-width $\pi/4+f(r)$ and even sectors
+half-width $\pi/4-f(r)$. Reverse these choices on $B$.
+Adjacent half-widths sum to $\pi/2$, so the sectors cover.
+Use the shrinking sectors only for $r\ge a\exp(-\pi/(4\mu))$,
+including their zero width at equality. Below this threshold the two
+expanded sectors suffice, even at $r=0$ by our phase convention.
+Thus plane edges across $AB$ have opposite parities.
+
+For an off-plane edge in either remaining comparison, two sectors
+of the same color have the same center. Their half-widths sum to
+at most
+\[
+ \pi/2+|f(r_x)-f(r_y)|<\pi/2+\arcsin\lambda\le\alpha,
+\]
+since $f$ vanishes on $r\ge a$ and is $\mu$-Lipschitz in $\log r$.
+They cannot both contain the corresponding endpoints.
+
+\subsection{Using one nearly saturated point}
+
+Otherwise take a sequence $p\in K$ with $b=r_p>0$ tending to zero
+and $d_p=o(b^2)$. For each sufficiently late $p$ measure $v$ from
+$w_p$, choose $\theta$ as in Lemma~\ref{quadrants} within $\pi/12$
+of $\arg z_p$, and put
+\[
+  a=\sqrt{d_p+b^4},\qquad e=a^{3/4}b^{1/4}.
+\]
+Then $a=o(b)$, $a=o(e)$ and $e^2=o(ab)$.
+Give \emph{all} of $A$ color 3 and \emph{all} of $B$ color 2
+in $r\le a$. This separates $AB$ outright.
+
+Suppose along a subsequence we have an edge $xy$ with $x$ on one
+of these short arcs, $r_x\le a$, and $y$ in the ordinary outer
+sector of the same color, $r_y\ge a$. Put $\sigma=1$ on $A$ and
+$\sigma=-1$ on $B$. By \eqref{id},
+\[
+ d_x+d_y+|w_x+w_y|^2\le 2ar_y=o(br_y).
+\]
+The directions of $w_x$ and $\sigma w_p$ differ by at most $2e$.
+Since $s_x,s_p\to1/2$ and $2s^2=1/2-r^2-d$,
+\[
+ |w_x-\sigma w_p|^2
+ = O\bigl(e^2+(b^2+a^2+d_x+d_p)^2\bigr)=o(br_y).
+\]
+Indeed $b^4+d_p=a^2=o(ab)$, $r_y\ge a$ and $d_x=O(ar_y)$.
+It follows that
+\[
+ d_p+d_y+|w_p+\sigma w_y|^2=o(br_y).
+\]
+On $A$, sector 3 puts $z_y$ within $\pi/3$ of $-z_p$ in direction.
+Then $-2z_p\cdot z_y\ge br_y$, contradicting \eqref{id} for $p,y$.
+On $B$, sector 2 puts $z_y$ within $\pi/3$ of $iz_p$ in direction.
+Then $2|\det(z_p,z_y)|\ge br_y$, contradicting \eqref{cross}.
+Thus a single sufficiently late choice works.
+
+In both cases each color is a finite union of compact sets and
+contains no edge. Its diameter, if nonempty, is therefore strictly
+less than one. This finishes the compact case with no increase.
+
+\subsection{Uniformity and a small increase}
+
+If Theorem~\ref{single} failed, take counterexamples with
+$\varepsilon=\delta=1/n$, put $T$ in the stated coordinates, scale
+to $D=1$ and take closures $K_n$. Any cover of the closure with
+the required bound would give a partition by restriction, removing
+overlaps in order and discarding empty pieces. All $K_n$ lie in a
+fixed closed ball since $2|x|^2\le |x-Tx|^2\le(1+1/n)^2$.
+Pass to a Hausdorff convergent subsequence. Indeed, for each mesh
+$2^{-j}$ pass to a subsequence meeting the same grid cubes in the
+ball. Diagonal selection gives a Hausdorff Cauchy sequence, which
+converges to its compact set of subsequential point limits by
+compactness of the ball.
+
+The limit $K$ satisfies $\diam K=\diam(K\cup TK)=1$ by continuity.
+The compact cover just proved has a positive margin below one.
+Taking sufficiently small fixed neighborhoods preserves half this
+margin and covers every sufficiently late $K_n$. This contradicts
+the choice of $K_n$ and proves Theorem~\ref{single}.
+
+\section{The second image can fail}\label{example}
+
+Here is a compact set of full affine dimension with trivial symmetry
+group. We include saturated points arbitrarily close to $z=0$ and
+make every point of its radius-$1/2$ circle a limit of off-plane points.
+Put $u=1/\sqrt5$, $v=\sqrt{3/20}$ and take the union of
+\begin{itemize}
+\item the orbit of $(u,v)$ under $T$ and the circle $z=0$, $|w|=1/2$,
+\item for each $t=1/(10n)$, $n\ge1$, the orbit of
+$(t,\sqrt{1/4-t^2/2})$ and the set $|z|=t$, $|w|=1/2-t$,
+\item the two points $q=(0.4+0.31i,0)$ and $p=(0,0.01i)$.
+\end{itemize}
+
+Write $X$ for this union. To see that $\diam X=\diam(X\cup TX)=1$,
+only $q,Tq,p,Tp$ need adding to the invariant portion. All points
+satisfy $d\ge0$. Points with $z=0$ are harmless by \eqref{id}.
+On $|z|=t$, $|w|=1/2-t$ we have $d=2t-3t^2>2t|q|$,
+enough to absorb the dot product in \eqref{id} since every point has
+$|z|\le |q|$. Between the listed
+saturated orbits, opposite signs of $w$ give orthogonal $z$-coordinates.
+For equal signs squared distances are at most
+$4u^2+(1/2-v)^2<1$. From $q$ or $Tq$ to any of those orbits they
+are at most $|q|^2+7/20+0.8u<1$, and $|q-Tq|^2=2|q|^2<1$.
+Yet $|q-T^2q|=2|q|>1$.
+
+The first orbit has mean zero and squared norms $7/20$, strictly
+larger than for every other point. Averaging squared distances
+from any center to this orbit shows that zero uniquely minimizes
+the enclosing radius. Hence any symmetry fixes zero and preserves
+this orbit, as well as $p,q$ individually by their norms.
+The four distances from $q$ to the first orbit are distinct, so
+each orbit point is fixed. They span $\C\oplus\R$ and $p$ supplies
+the last dimension. The reflection test in \cite{mirror} also applies
+here, since reflection in $\operatorname{Im} w=0$ adds only $-p=Tp$.
+
+\section{Consequences for symmetry groups}
+
+Let $G$ be the group of ambient Euclidean isometries taking
+$\overline X$ onto itself and $H$ its orientation-preserving
+subgroup. Here we use the earlier order theorem. The proof of
+Theorem~\ref{single} itself is self-contained.
+
+\begin{theorem}\label{classification}
+There is an absolute $\delta_0>0$ such that if $X$ admits no
+partition with decrease $\delta_0$, then $|G|\le30$ and the order
+of each element of $H$ is at most $15$ and indivisible by four.
+\end{theorem}
+
+\begin{proof}
+Take $\delta_0$ to be the smaller of the two fractional decreases in
+Theorem~\ref{single} and \cite[Theorem~1]{order}. By the latter,
+$|G|\le32$, with $|G|\le20$ if $G\ne H$, and $H$ is trivial,
+cyclic or rotational dihedral. In suitable Euclidean coordinates,
+which may depend on the element, each nonidentity $g\in H$ has the
+form
+\[
+ g(z,w)=(\zeta z,\zeta^2w),\qquad
+ 2\le n=\ord(g)=\ord(\zeta)\le16 .
+\]
+If $4\mid n$, then $g^{n/4}$ acts as $T$ or $T^{-1}$. Thus $T$
+preserves the closure and $\diam(X\cup TX)=D$, contradicting
+Theorem~\ref{single}. In particular $n\le15$. A cyclic or
+rotational dihedral group with largest element order $m$ has
+order at most $2m$, so $|H|\le30$. Together with the bound for
+$G\ne H$ this proves the result.
+\end{proof}
+
+In particular one orientation-preserving symmetry of finite order
+divisible by four suffices. This condition concerns the order of
+an element. A dihedral group of order divisible by four can have
+no such element. We do not claim sharpness of the group bound.
+
+\section*{Contributions}
+Siyuan Li organized the research and set the goals and acceptance
+criteria. Gemini 4 Neon developed the initial order-four argument,
+including \eqref{id} and the separation of the plane edges.
+OpenAI Codex with GPT models developed the compact cover, the
+one-image theorem and the group consequences, wrote this note
+and conducted the internal reviews. There has been no independent
+human verification.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{sym} S.~Li,
+\emph{Borsuk partitions of symmetric sets in four dimensions},
+2026, \href{https://github.com/SatoriYoukai/borsuk-symmetry/blob/4d6bcfce0d4d7ffc19db756354db8a7edf55b172/main.pdf}{version \texttt{4d6bcfce0d4d}}.
+
+\bibitem{order} S.~Li,
+\emph{Order bounds for symmetry groups in the four-dimensional
+Borsuk problem}, 2026,
+\href{https://github.com/SatoriYoukai/borsuk-symmetry/blob/4d6bcfce0d4d7ffc19db756354db8a7edf55b172/order.pdf}{version \texttt{4d6bcfce0d4d}}.
+
+\bibitem{mirror} S.~Li,
+\emph{Borsuk partitions in four dimensions under approximate
+reflection symmetry}, 2026,
+\href{https://github.com/SatoriYoukai/borsuk-reflections/blob/b0b73e8853986d6d86abec5fa6b69fe5044073f1/main.pdf}{version \texttt{b0b73e885398}}.
+\end{thebibliography}
+\end{document}

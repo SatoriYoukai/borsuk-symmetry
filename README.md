@@ -2,80 +2,115 @@
 
 Siyuan Li
 
-This repository contains two papers about bounded sets of positive
-diameter $D$ in four-dimensional Euclidean space. A symmetry is an
-ambient Euclidean isometry taking a set onto itself. The symmetry group
-we count is that of the closure, including isometries that fix every
-point.
+Can a bounded set $X$ of positive diameter $D$ in Euclidean four-space
+be partitioned into at most five nonempty parts of strictly smaller diameter?
+These four papers give sufficient conditions. Write $G$ for the **full**
+group of ambient Euclidean isometries taking the closure of $X$ onto
+itself, including those fixing it pointwise.
 
-## Order bounds
+* **More than 30 symmetries suffice.** In a counterexample every
+  orientation-preserving element would have order at most 15, with
+  multiples of four excluded. This last restriction concerns element
+  orders. See [Theorem 3 of the rotation note](rotation.pdf#page=5).
+* **With an orientation-reversing symmetry, only one case remains
+  open.** In a counterexample the full group $G$ would have to be
+  cyclic of order four, generated in suitable Euclidean coordinates by
+  $Q(z,s,t)=(iz,s,-t)$ on $\mathbb C\times\mathbb R^2$.
+  Any symmetry outside this group, in addition to $Q$, suffices.
+  See [Theorem 1 of the fourth paper](reversing.pdf#page=1).
 
-The [second paper](order.pdf) ([source](order.tex)) proves that **more
-than 32 symmetries** suffice for a partition into at most five parts of
-strictly smaller diameter. If the group contains an orientation-reversing
-isometry, **more than 20** suffice. The decrease as a fraction of $D$
-can be chosen uniformly. No numerical value is given for that fraction.
+The positive results give a uniform fractional decrease in diameter
+under the stated hypotheses. No numerical value for that fraction is
+claimed. The general four-dimensional problem remains open here.
 
-For a counterexample, the orientation-preserving subgroup would have to
-be trivial, cyclic or dihedral. Each nonidentity element of this subgroup
-would act in suitable Euclidean coordinates as
+## The four papers
 
-$$
-(z,w)\longmapsto(\zeta z,\zeta^2 w),\qquad
-2\leq \operatorname{ord}(\zeta)\leq16.
-$$
+1. [Symmetric sets](main.pdf) · [Source](main.tex)
 
-The coordinates may depend on the element. No sharpness claim is made
-for the order bounds. The proof works with arbitrarily many orbits.
-It uses the first paper and the
-[small-radius theorem and its verifier](https://github.com/SatoriYoukai/borsuk-small-radius/tree/80bb9a5aa82dc943baa8f1d7394f81b0e552c947).
+   At most five parts suffice if the symmetries of $X$ act transitively on its
+   points, if $G$ is infinite, or if $G$ contains a rotation of finite
+   order at least three fixing a plane pointwise. Theorem 2 also
+   treats approximate symmetries near the identity in Hausdorff distance.
 
-## The first paper
+2. [Order bounds](order.pdf) · [Source](order.tex)
 
-The [first paper](main.pdf) ([source](main.tex)) proves a uniform
-five-part bound under any one of three hypotheses.
+   The original bounds for a counterexample were 32 symmetries in
+   general and 20 in the presence of an orientation-reversing symmetry.
+   The orientation-preserving subgroup would be trivial, cyclic or
+   rotational dihedral. In coordinates that may depend on the element,
+   each nonidentity member would act by
+   $(z,w)\mapsto(\zeta z,\zeta^2 w)$ for a root of unity $\zeta$
+   of order between 2 and 16 inclusive.
+   The two papers below sharpen these conclusions.
 
-* The symmetries of the set act transitively on its points.
-* Its closure has infinitely many symmetries.
-* Its closure is invariant under a rotation of finite order at least
-  three fixing a plane pointwise.
+3. [One rotated image](rotation.pdf) · [Source](rotation.tex)
 
-Its Theorem 2 gives a further obstruction to approximate symmetries
-near the identity in terms of Hausdorff distance. It also gives an
-unspecified upper bound on the number of symmetries of a
-counterexample. The second paper supplies the numerical bounds above.
-The first paper is self-contained and uses no numerical verification.
+   In suitable coordinates put $T(z,w)=(iz,-w)$ on $\mathbb C^2$.
+   [Theorem 1](rotation.pdf#page=1) requires only that
+   $\operatorname{diam}(X\cup TX)\le (1+\varepsilon)D$
+   for a sufficiently small absolute $\varepsilon>0$.
+   [Section 4](rotation.pdf#page=4) gives a set with no nonidentity
+   symmetry for which adjoining $TX$ leaves the diameter unchanged
+   but adjoining $T^2X$ increases it. Here $T$ preserves orientation.
+   The exceptional generator $Q$ reverses it.
 
-## Verification and builds
+4. [Orientation-reversing symmetries](reversing.pdf) · [Source](reversing.tex)
 
-Run the following command in this directory with Python 3.10 or later.
-The [verifier](angles.py) uses only integer arithmetic and the standard
-library. It checks closed intervals of angles, including their endpoints.
+   The proof treats [reflection in a line](reversing.pdf#page=3)
+   by enlarging the set until its projection is a three-dimensional
+   ball. For the [affine group on five letters](reversing.pdf#page=6)
+   it perturbs the regions where a coordinate is largest.
+   [Section 7](reversing.pdf#page=10) gives full-dimensional examples,
+   including a set with exactly the group generated by $Q$.
+   That example itself admits a strict five-part partition.
+
+## Verification
+
+The first paper and the one-image criterion have self-contained
+proofs. The order theorem uses the first paper and the
+[small-radius theorem and verifier](https://github.com/SatoriYoukai/borsuk-small-radius/tree/80bb9a5aa82dc943baa8f1d7394f81b0e552c947).
+Both later group bounds use the order theorem. The fourth paper
+also uses the
+[hyperplane reflection theorem and verifier](https://github.com/SatoriYoukai/borsuk-reflections/tree/b0b73e8853986d6d86abec5fa6b69fe5044073f1).
+Its arguments for reflection in a line and for the affine group on
+five letters are self-contained.
+
+Run the [angle verifier](angles.py) with Python 3.10 or later and
+compare the output with [angles.txt](angles.txt).
 
 ~~~sh
 python -IBS angles.py
 ~~~
 
-Compare the output with [angles.txt](angles.txt). The first line covers
-all orders at least 33. The remaining sixteen lines cover the individual
-orders from 32 down to 17. In each line the five counts correspond to
-the five exclusions in the paper, numbered 0 through 4. Together they
-count 89,146 boxes including parents of subdivided boxes.
+It uses only the standard library and integer arithmetic, including
+at the endpoints of the closed intervals. The first line covers all
+orders at least 33. The remaining lines cover orders 32 down to 17.
+The five counts in each line refer to exclusions 0 through 4 in the
+second paper. They total 89,146 boxes, including subdivided parents.
 
-To rebuild both papers with Tectonic, run these commands.
+## Rebuilding
+
+[SHA256SUMS](SHA256SUMS) lists the distributed files. Check it before
+rebuilding. The following commands use Tectonic 0.17.0 and fixed build
+timestamps. These timestamps do not establish publication dates.
 
 ~~~sh
-tectonic -X compile --untrusted main.tex
-tectonic -X compile --untrusted order.tex
+sha256sum -c SHA256SUMS
+SOURCE_DATE_EPOCH=1798266947 tectonic --untrusted main.tex
+SOURCE_DATE_EPOCH=1798274883 tectonic --untrusted order.tex
+SOURCE_DATE_EPOCH=1798665300 tectonic --untrusted rotation.tex
+SOURCE_DATE_EPOCH=1798666200 tectonic --untrusted reversing.tex
 ~~~
 
-The PDF metadata can differ between builds. [SHA256SUMS](SHA256SUMS)
-lists the digests of the distributed files.
+## Contributions and scope
 
-## Scope and disclosure
-
-The general four-dimensional Borsuk problem remains unresolved here.
-No priority claim is made. Siyuan Li organized the research and set the
-goals and acceptance criteria. OpenAI Codex with GPT models developed
-the proofs, wrote the manuscripts and verifier, and carried out the
-internal reviews. There has been no independent human verification.
+Siyuan Li organized the research and set the goals and acceptance
+criteria. Gemini 4 Neon developed the initial order-four argument for
+the rotation note, including identity (1) and the separation of the
+plane edges. OpenAI Codex with GPT models developed the other proofs,
+including the compact cover, the one-image theorem, the group
+reductions, the line-reflection argument and the affine group
+construction. OpenAI Codex with GPT models wrote the papers and the verifier and
+conducted the internal reviews. There has been no independent human
+verification. We make no claim of priority and do not claim that
+the order bounds are sharp.
